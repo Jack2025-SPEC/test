@@ -1,0 +1,3462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NA1–NA12 新闻英语 Quiz 复习室</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f2f8;
+    --border: #e2e6f0;
+    --text: #1c2333;
+    --muted: #5c667d;
+    --primary: #4355b9;
+    --primary-dark: #3343a0;
+    --primary-soft: #eef1ff;
+    --local-bg: #e6f6f0;
+    --local-fg: #0b6e4f;
+    --intl-bg: #e8f1ff;
+    --intl-fg: #1d4ed8;
+    --ok: #0e9f6e;
+    --ok-soft: #e6f8f1;
+    --warn: #c27803;
+    --warn-soft: #fef6e4;
+    --bad: #dc2626;
+    --bad-soft: #fdecec;
+    --star: #f59e0b;
+    --shadow: 0 2px 10px rgba(28, 35, 51, 0.06);
+    --shadow-lg: 0 12px 32px rgba(28, 35, 51, 0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body.dark {
+    --bg: #111520;
+    --surface: #1a2030;
+    --surface-2: #232a3e;
+    --border: #2e3750;
+    --text: #eef1f7;
+    --muted: #a1abc2;
+    --primary: #7286f5;
+    --primary-dark: #8c9cff;
+    --primary-soft: #252f55;
+    --local-bg: #13342a;
+    --local-fg: #6ee7b7;
+    --intl-bg: #182b4d;
+    --intl-fg: #93c5fd;
+    --ok: #34d399;
+    --ok-soft: #133329;
+    --warn: #fbbf24;
+    --warn-soft: #3a2e12;
+    --bad: #f87171;
+    --bad-soft: #3d1b20;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font-family: inherit; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #6c5ce7);
+    color: #fff; font-weight: 800; font-size: 16px;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px rgba(67, 85, 185, 0.28);
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 750; letter-spacing: -0.01em; }
+  .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .top-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .seg button {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 12px; font-weight: 650; padding: 5px 10px;
+    border-radius: 999px; cursor: pointer; transition: 0.15s;
+  }
+  .seg button.active {
+    background: var(--surface); color: var(--primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); border-radius: 999px; height: 32px;
+    padding: 0 11px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: 0.15s;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 18px 60px;
+  }
+
+  /* Progress Card */
+  .progress-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .prog-main { flex: 1; min-width: 210px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .prog-row strong { color: var(--primary); }
+  .bar-bg {
+    height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--primary), var(--ok));
+    border-radius: 999px; transition: width 0.3s ease;
+  }
+  .stats-mini { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-chip {
+    background: var(--surface-2); border-radius: 10px; padding: 6px 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  .stat-chip strong { color: var(--text); font-size: 14px; margin-left: 3px; }
+
+  /* TTS Warning */
+  .tts-banner {
+    display: none;
+    background: var(--warn-soft); color: var(--warn);
+    border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 13px; margin-bottom: 14px;
+  }
+
+  /* NA Filter Bar */
+  .filter-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px;
+    scrollbar-width: thin;
+  }
+  .na-pill {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    transition: 0.15s;
+    min-width: 82px;
+  }
+  .na-pill:hover { border-color: var(--primary); }
+  .na-pill.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(67,85,185,0.25);
+  }
+  .na-pill .na-top {
+    display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 750;
+  }
+  .na-pill .na-sub { font-size: 11px; opacity: 0.8; }
+  .na-pill.weak-pill.active { background: var(--warn); border-color: var(--warn); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .dot.local { background: #10b981; }
+  .dot.intl { background: #3b82f6; }
+  .na-pill.active .dot { background: #fff; }
+
+  /* Mode Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 8px 0 18px;
+  }
+  @media (max-width: 820px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px; font-weight: 650;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+  .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn-ok:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); }
+  .btn-bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+    margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .search-input {
+    flex: 1; min-width: 180px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); border-radius: 10px; padding: 8px 12px;
+    font-size: 13px; outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); background: var(--surface); }
+  .toggle-chip {
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--muted); border-radius: 999px; padding: 6px 12px;
+    font-size: 12px; font-weight: 650; cursor: pointer; transition: 0.15s;
+  }
+  .toggle-chip.active {
+    background: var(--primary-soft); color: var(--primary); border-color: var(--primary);
+  }
+
+  /* Article Section */
+  .na-section { margin-bottom: 24px; }
+  .na-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .na-header.intl { border-left-color: #2563eb; }
+  .na-header.local { border-left-color: #10b981; }
+  .na-header-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .na-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .badge {
+    font-size: 11px; font-weight: 750; padding: 3px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .badge-na { background: var(--primary); color: #fff; }
+  .badge-local { background: var(--local-bg); color: var(--local-fg); }
+  .badge-intl { background: var(--intl-bg); color: var(--intl-fg); }
+  .badge-pos { background: var(--surface-2); color: var(--muted); font-weight: 650; }
+  .badge-trap { background: var(--warn-soft); color: var(--warn); }
+  .na-headline { font-size: 15px; font-weight: 700; margin: 8px 0 4px; }
+  .na-notes {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: grid; gap: 5px; font-size: 12.5px; color: var(--muted);
+  }
+  .na-notes strong { color: var(--text); }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 780px) { .vocab-grid { grid-template-columns: 1fr; } }
+
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 9px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .word-card:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
+  .word-card.is-mastered { border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+  .word-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .word-num {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--surface-2); color: var(--muted);
+    font-size: 12px; font-weight: 750; display: grid; place-items: center;
+    flex: 0 0 auto;
+  }
+  .word-title-wrap { display: flex; align-items: flex-start; gap: 9px; flex: 1; }
+  .word-en { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+  .word-actions-top { display: flex; gap: 4px; flex: 0 0 auto; }
+  .mini-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--muted); cursor: pointer; font-size: 14px;
+    display: grid; place-items: center; transition: 0.15s;
+  }
+  .mini-icon:hover { border-color: var(--primary); color: var(--primary); }
+  .mini-icon.starred { color: var(--star); border-color: var(--star); background: var(--warn-soft); }
+  .mini-icon.mastered { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+
+  .word-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 13px;
+  }
+  .word-zh {
+    font-size: 15px; font-weight: 700; color: var(--primary);
+  }
+  .masked {
+    background: var(--surface-2); color: transparent !important;
+    border-radius: 6px; padding: 0 8px; cursor: pointer; user-select: none;
+    position: relative;
+  }
+  .masked::after {
+    content: "点击显示"; position: absolute; inset: 0;
+    display: grid; place-items: center; font-size: 11px; color: var(--muted); font-weight: 600;
+  }
+
+  .phonetic-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    background: var(--surface-2); border-radius: 10px; padding: 7px 10px;
+    font-size: 12.5px;
+  }
+  .ipa {
+    font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    color: var(--text); font-weight: 600;
+  }
+  .syllables { color: var(--muted); }
+  .word-tip {
+    background: var(--warn-soft); color: var(--warn);
+    border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+  }
+  .word-tip.normal {
+    background: var(--surface-2); color: var(--muted); font-weight: 500;
+  }
+  .word-example {
+    font-size: 13px; color: var(--muted);
+    border-left: 3px solid var(--border); padding-left: 10px;
+  }
+  .word-example mark {
+    background: var(--primary-soft); color: var(--primary);
+    padding: 0 4px; border-radius: 4px; font-weight: 700;
+  }
+  .word-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+  /* Center Panel for Practice Modes */
+  .practice-panel {
+    max-width: 760px; margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 560px) { .practice-panel { padding: 16px; } }
+  .panel-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .panel-head h2 { margin: 0; font-size: 17px; }
+  .score-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Flashcard */
+  .fc-stage { perspective: 1200px; margin: 16px 0; }
+  .fc-card {
+    position: relative; min-height: 290px; cursor: pointer;
+    transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.22,.68,0,1.2);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    background: var(--surface-2); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 26px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: var(--surface);
+    border-color: var(--primary);
+  }
+  .fc-word { font-size: 34px; font-weight: 850; letter-spacing: -0.02em; }
+  @media (max-width: 520px) { .fc-word { font-size: 26px; } }
+  .fc-meaning { font-size: 26px; font-weight: 800; color: var(--primary); }
+  .fc-hint { font-size: 12px; color: var(--muted); }
+  .fc-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+  .kbd-row {
+    margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted);
+  }
+  kbd {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 1px 6px; font-size: 11px; font-family: monospace;
+  }
+
+  /* Spelling & Listening Input */
+  .prompt-box {
+    background: var(--surface-2); border-radius: 14px;
+    padding: 20px; text-align: center; margin-bottom: 16px;
+  }
+  .prompt-zh { font-size: 24px; font-weight: 800; color: var(--primary); margin: 8px 0 4px; }
+  .prompt-sentence {
+    font-size: 15px; color: var(--text); margin: 12px auto 0; max-width: 620px;
+    line-height: 1.7;
+  }
+  .blank-inline {
+    display: inline-block; padding: 0 10px; margin: 0 2px;
+    border-bottom: 2.5px solid var(--primary);
+    color: var(--primary); font-family: monospace; font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .answer-input {
+    width: 100%; max-width: 440px;
+    border: 2px solid var(--border); background: var(--surface);
+    color: var(--text); border-radius: 12px; padding: 12px 16px;
+    font-size: 18px; font-weight: 650; text-align: center;
+    outline: none; transition: 0.15s;
+  }
+  .answer-input:focus { border-color: var(--primary); }
+  .answer-input.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .answer-input.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+  .feedback-box {
+    margin-top: 14px; border-radius: 12px; padding: 14px 16px;
+    font-size: 14px; text-align: left;
+  }
+  .feedback-box.ok { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); }
+  .feedback-box.bad { background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
+  .diff-line {
+    font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 17px; letter-spacing: 0.06em; margin: 6px 0;
+    word-break: break-word;
+  }
+  .diff-ok { color: var(--ok); font-weight: 700; }
+  .diff-bad { color: var(--bad); background: rgba(220,38,38,0.14); border-radius: 4px; padding: 0 2px; text-decoration: line-through; }
+  .diff-miss { color: var(--warn); background: rgba(245,158,11,0.18); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+
+  /* MCQ Options */
+  .options-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 560px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text); border-radius: 12px; padding: 13px 16px;
+    font-size: 15px; font-weight: 650; text-align: left;
+    cursor: pointer; transition: 0.15s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .opt-key {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted);
+    font-size: 12px; font-weight: 750; display: grid; place-items: center; flex: 0 0 auto;
+  }
+
+  /* Cloze Passage */
+  .cloze-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .cloze-title {
+    font-size: 17px; font-weight: 750; margin: 10px 0 14px; line-height: 1.9;
+  }
+  .cloze-p {
+    font-size: 15.5px; line-height: 2.15; margin: 0 0 14px;
+  }
+  .cloze-slot {
+    display: inline-flex; align-items: center; gap: 4px;
+    vertical-align: baseline; margin: 0 3px;
+  }
+  .cloze-num {
+    font-size: 11px; font-weight: 800; color: var(--primary);
+    background: var(--primary-soft); padding: 1px 6px; border-radius: 5px;
+    line-height: 1.4;
+  }
+  .cloze-select, .cloze-input {
+    border: 1.5px solid var(--border); background: var(--surface-2);
+    color: var(--text); border-radius: 8px; padding: 3px 8px;
+    font-size: 14px; font-weight: 650; outline: none;
+    min-width: 120px; transition: 0.15s;
+  }
+  .cloze-input { min-width: 135px; max-width: 230px; }
+  .cloze-select:focus, .cloze-input:focus { border-color: var(--primary); background: var(--surface); }
+  .cloze-select.ok, .cloze-input.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .cloze-select.bad, .cloze-input.bad { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .cloze-ans {
+    font-size: 12px; font-weight: 750; color: var(--ok);
+    background: var(--ok-soft); padding: 1px 7px; border-radius: 6px;
+  }
+  .cloze-hint {
+    font-size: 11.5px; color: var(--muted);
+  }
+  .wordbank {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    background: var(--surface-2); border-radius: 12px; padding: 12px;
+    margin-bottom: 14px;
+  }
+  .wb-chip {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 650;
+  }
+  .wb-chip.used { opacity: 0.4; text-decoration: line-through; }
+
+  /* Quiz Breakdown */
+  .breakdown-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0;
+  }
+  @media (max-width: 560px) { .breakdown-grid { grid-template-columns: 1fr; } }
+  .bd-item {
+    background: var(--surface-2); border-radius: 10px; padding: 10px 12px;
+  }
+  .bd-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .empty-state {
+    text-align: center; padding: 48px 20px; color: var(--muted);
+    background: var(--surface); border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+  .empty-state h3 { margin: 8px 0 6px; color: var(--text); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">NA</div>
+      <div>
+        <h1>NA1–NA12 新闻英语 Quiz 复习室</h1>
+        <p>按 NA 顺序编排 · 96 个核心词汇 · 字义 / 拼写 / 读音 / Reading / Listening</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="seg" role="group" aria-label="口音选择">
+        <button id="acc-uk" class="active" onclick="setAccent('en-GB')">🇬🇧 英式 UK</button>
+        <button id="acc-us" onclick="setAccent('en-US')">🇺🇸 美式 US</button>
+      </div>
+      <div class="seg" role="group" aria-label="语速选择">
+        <button id="spd-slow" onclick="setRate(0.75)">0.75×</button>
+        <button id="spd-norm" class="active" onclick="setRate(1.0)">1.0×</button>
+        <button id="spd-fast" onclick="setRate(1.2)">1.2×</button>
+      </div>
+      <button class="icon-btn" id="dark-btn" onclick="toggleDark()" title="切换深浅主题">🌙</button>
+      <button class="icon-btn" onclick="resetProgress()" title="清空学习进度">↺ 重置</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="tts-banner" class="tts-banner">
+    当前浏览器未检测到可用的英文语音引擎（Speech Synthesis），听音功能可能无法发声。建议用 Chrome、Safari 或 Edge 打开此 HTML 文件以获得完整朗读体验；同时卡片内均已提供完整音标（IPA）与音节拆分供跟读。
+  </div>
+
+  <section class="progress-strip">
+    <div class="prog-main">
+      <div class="prog-row">
+        <span>总体掌握进度（进度自动保存于本机浏览器）</span>
+        <strong id="prog-text">0 / 96 (0%)</strong>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="stats-mini">
+      <div class="stat-chip">⭐ 标星<strong id="stat-star">0</strong></div>
+      <div class="stat-chip">⚠️ 错题<strong id="stat-wrong">0</strong></div>
+      <div class="stat-chip">🔥 连对<strong id="stat-streak">0</strong></div>
+    </div>
+  </section>
+
+  <nav class="filter-bar" id="filter-bar" aria-label="NA 篇目筛选"></nav>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="vocab" onclick="setTab('vocab')">📚 字汇总表</button>
+    <button class="tab-btn" data-tab="flash" onclick="setTab('flash')">🃏 翻牌记忆</button>
+    <button class="tab-btn" data-tab="spell" onclick="setTab('spell')">⌨️ 拼写特训</button>
+    <button class="tab-btn" data-tab="listen" onclick="setTab('listen')">🎧 听力特训</button>
+    <button class="tab-btn" data-tab="cloze" onclick="setTab('cloze')">📖 阅读填空</button>
+    <button class="tab-btn" data-tab="quiz" onclick="setTab('quiz')">⚡ 综合测验</button>
+  </nav>
+
+  <section id="app-view"></section>
+</main>
+
+<script>
+const ARTICLES = [
+  {
+    "id": "NA1",
+    "order": 1,
+    "type": "Local news",
+    "shortTitle": "港名校受促挑战尖子",
+    "titleTemplate": "Elite Hong Kong schools urged to raise the bar, challenge high-ability students",
+    "source": "SCMP",
+    "paragraphs": [
+      "Some elite schools have been {{1}} for failing to provide {{2}} (=enough) learning opportunities or challenging tasks to {{3}} top performers, with reviewers urging teachers to design questions and tasks with greater depth.",
+      "Some {{4}} were told to better cater for learners' {{5}}, including by setting {{6}} for pupils (=students) who finish tasks early. Reviewers urged teachers to set {{7}} tasks and higher-order questions for top performers, including through digital tools that allow {{8}}."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "sufficient = enough（充足的）；pupils = students（学生）；raise the bar = raise standards（提高标准）"
+      },
+      {
+        "label": "英/美拼写",
+        "text": "criticised（英，原文使用）= criticized（美），本测验两者皆判定正确！"
+      },
+      {
+        "label": "讲义重点提醒",
+        "text": "第 1 词正文划线为词干 criticise，文中实际形式为被动语态 criticised；第 6 项中文表写「進階的」，但正文划线与标号对应整个短语 extended activities。"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "criticised",
+        "base": "criticise",
+        "alt": [
+          "criticized"
+        ],
+        "pos": "v. (p.p.)",
+        "meaning": "批評",
+        "ipa_uk": "/ˈkrɪt.ɪ.saɪzd/",
+        "ipa_us": "/ˈkrɪt̬.ɪ.saɪzd/",
+        "syllables": "crit·i·cised",
+        "tip": "⚠️ 英/美拼写：原文用英式 criticised（s），美式 criticized（z）测验皆判对；词干为 criticise。",
+        "example": "Some elite schools have been criticised for failing to provide sufficient learning opportunities."
+      },
+      {
+        "num": 2,
+        "word": "sufficient",
+        "base": "sufficient",
+        "pos": "adj.",
+        "meaning": "充足的",
+        "ipa_uk": "/səˈfɪʃ.ənt/",
+        "ipa_us": "/səˈfɪʃ.ənt/",
+        "syllables": "suf·fi·cient",
+        "tip": "双写 f，中间 -ci- 发 /ʃ/；同义词 enough，反义 insufficient。",
+        "example": "Some elite schools have been criticised for failing to provide sufficient learning opportunities or challenging tasks."
+      },
+      {
+        "num": 3,
+        "word": "stretch",
+        "base": "stretch",
+        "pos": "v.",
+        "meaning": "使…盡展所長",
+        "ipa_uk": "/stretʃ/",
+        "ipa_us": "/stretʃ/",
+        "syllables": "stretch",
+        "tip": "教育新闻高频动词，指“激发潜能、挑战学生极限”；结尾是 -tch。",
+        "example": "Schools should provide challenging tasks to stretch top performers."
+      },
+      {
+        "num": 4,
+        "word": "institutions",
+        "base": "institution",
+        "pos": "n. (pl.)",
+        "meaning": "機構、學校",
+        "ipa_uk": "/ˌɪn.stɪˈtjuː.ʃənz/",
+        "ipa_us": "/ˌɪn.stəˈtuː.ʃənz/",
+        "syllables": "in·sti·tu·tions",
+        "tip": "留意中间拼写 -sti-tu-，末尾复数 -tions；与 NA7 的 institute（研究所）同源。",
+        "example": "Some institutions were told to better cater for learners' diversity."
+      },
+      {
+        "num": 5,
+        "word": "diversity",
+        "base": "diversity",
+        "pos": "n.",
+        "meaning": "差異",
+        "ipa_uk": "/daɪˈvɜː.sə.ti/",
+        "ipa_us": "/dɪˈvɝː.sə.t̬i/",
+        "syllables": "di·ver·si·ty",
+        "tip": "形容词为 diverse；固定搭配 cater for learners' diversity（照顾学习差异）。",
+        "example": "Some institutions were told to better cater for learners' diversity."
+      },
+      {
+        "num": 6,
+        "word": "extended activities",
+        "base": "extended activity",
+        "pos": "n. phr. (pl.)",
+        "meaning": "進階的（活動）",
+        "ipa_uk": "/ɪkˈsten.dɪd ækˈtɪv.ə.tiz/",
+        "ipa_us": "/ɪkˈsten.dɪd ækˈtɪv.ə.t̬iz/",
+        "syllables": "ex·ten·ded ac·tiv·i·ties",
+        "tip": "⚠️ 讲义表格中文写「進階的」，但正文划线为整个短语 extended activities；activity 去 y 变 -ies。",
+        "example": "Schools set extended activities for pupils who finish tasks early."
+      },
+      {
+        "num": 7,
+        "word": "tiered",
+        "base": "tiered",
+        "pos": "adj.",
+        "meaning": "分層的",
+        "ipa_uk": "/tɪəd/",
+        "ipa_us": "/tɪrd/",
+        "syllables": "tiered",
+        "tip": "⚠️ 易错！源自 tier（层级，t-i-e-r），不要误写成 tired（疲倦的，t-i-r-e-d）！",
+        "example": "Reviewers urged teachers to set tiered tasks and higher-order questions for top performers."
+      },
+      {
+        "num": 8,
+        "word": "self-paced advancement",
+        "base": "self-paced advancement",
+        "pos": "n. phr.",
+        "meaning": "按個人步伐的提升",
+        "ipa_uk": "/ˌselfˈpeɪst ədˈvɑːns.mənt/",
+        "ipa_us": "/ˌselfˈpeɪst ədˈvæns.mənt/",
+        "syllables": "self-paced ad·vance·ment",
+        "tip": "⚠️ self-paced 含连字符且末尾有 d；advancement 保留 e（advance + ment）。",
+        "example": "Reviewers encouraged digital tools that allow self-paced advancement."
+      }
+    ]
+  },
+  {
+    "id": "NA2",
+    "order": 2,
+    "type": "Local news",
+    "shortTitle": "西贡海岸径实名预约",
+    "titleTemplate": "Hong Kong launches real-name booking system for popular Sai Kung coastal {{1}}",
+    "source": "SCMP",
+    "paragraphs": [
+      "Hong Kong has launched (=started) its first real-name booking system for the popular Po Pin Chau section of Sai Kung's High Island Geo Trail, with a trial {{2}} of 2,000 visitors per day on selected weekends and holidays. Reservations (=bookings) are available through Klook, and visitors must provide personal {{3}} details to {{4}} a time slot.",
+      "Officials and community leaders have welcomed the {{5}}, saying it will help ease {{6}}, improve safety and protect the area's natural environment. Data collected during the trial will help authorities assess whether a {{7}} system is needed, with suggestions including quotas for local {{8}} and walk-in visitors."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "launched = started（推出）；reservations = bookings（预约）；ease = reduce / relieve（缓解）"
+      },
+      {
+        "label": "高频搭配",
+        "text": "personal identification details（个人身份证明资料）；secure a time slot（成功预约时段）；walk-in visitors（即场到访游客）"
+      },
+      {
+        "label": "易错对比",
+        "text": "trail（远足径，a-i）≠ trial（试行，i-a），两个词在本篇同时出现！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "trail",
+        "base": "trail",
+        "pos": "n.",
+        "meaning": "遠足徑",
+        "ipa_uk": "/treɪl/",
+        "ipa_us": "/treɪl/",
+        "syllables": "trail",
+        "tip": "⚠️ 易错！是 trail（远足径，a-i），勿与同篇多次出现的 trial（试行，i-a）写反！",
+        "example": "Hong Kong launches a real-name booking system for the popular Sai Kung coastal trail."
+      },
+      {
+        "num": 2,
+        "word": "quota",
+        "base": "quota",
+        "pos": "n.",
+        "meaning": "配額",
+        "ipa_uk": "/ˈkwəʊ.tə/",
+        "ipa_us": "/ˈkwoʊ.t̬ə/",
+        "syllables": "quo·ta",
+        "tip": "搭配 a trial quota of ...（试行配额）；复数直接加 s 为 quotas。",
+        "example": "The booking system starts with a trial quota of 2,000 visitors per day on selected weekends and holidays."
+      },
+      {
+        "num": 3,
+        "word": "identification",
+        "base": "identification",
+        "pos": "n.",
+        "meaning": "身份證明文件",
+        "ipa_uk": "/aɪˌden.tɪ.fɪˈkeɪ.ʃən/",
+        "ipa_us": "/aɪˌden.t̬ə.fəˈkeɪ.ʃən/",
+        "syllables": "i·den·ti·fi·ca·tion",
+        "tip": "动词 identify 的名词形式（简称 ID）；留意长词音节 i-den-ti-fi-ca-tion。",
+        "example": "Visitors must provide personal identification details to secure a time slot."
+      },
+      {
+        "num": 4,
+        "word": "secure",
+        "base": "secure",
+        "pos": "v.",
+        "meaning": "獲得",
+        "ipa_uk": "/sɪˈkjʊər/",
+        "ipa_us": "/sɪˈkjʊr/",
+        "syllables": "se·cure",
+        "tip": "除形容词“安全的”外，作动词常指“成功获得/锁定”（如 secure a time slot）。",
+        "example": "Visitors must provide personal identification details to secure a time slot."
+      },
+      {
+        "num": 5,
+        "word": "measure",
+        "base": "measure",
+        "pos": "n.",
+        "meaning": "措施",
+        "ipa_uk": "/ˈmeʒ.ər/",
+        "ipa_us": "/ˈmeʒ.ɚ/",
+        "syllables": "mea·sure",
+        "tip": "ea 发短音 /e/，中间 s 读浊音 /ʒ/；常见于新闻中的“政策措施”。",
+        "example": "Officials and community leaders have welcomed the measure."
+      },
+      {
+        "num": 6,
+        "word": "overcrowding",
+        "base": "overcrowding",
+        "pos": "n.",
+        "meaning": "人流過多",
+        "ipa_uk": "/ˌəʊ.vəˈkraʊ.dɪŋ/",
+        "ipa_us": "/ˌoʊ.vɚˈkraʊ.dɪŋ/",
+        "syllables": "o·ver·crowd·ing",
+        "tip": "over + crowd + ing，连写无连字符；搭配 ease overcrowding（缓解人流过多）。",
+        "example": "Officials say the measure will help ease overcrowding and improve safety."
+      },
+      {
+        "num": 7,
+        "word": "permanent",
+        "base": "permanent",
+        "pos": "adj.",
+        "meaning": "永久的",
+        "ipa_uk": "/ˈpɜː.mə.nənt/",
+        "ipa_us": "/ˈpɝː.mə.nənt/",
+        "syllables": "per·ma·nent",
+        "tip": "⚠️ 易错拼写：中间是 -ma-，结尾是 -nent（per-ma-nent）；反义 temporary。",
+        "example": "Data collected during the trial will help authorities assess whether a permanent system is needed."
+      },
+      {
+        "num": 8,
+        "word": "residents",
+        "base": "resident",
+        "pos": "n. (pl.)",
+        "meaning": "居民",
+        "ipa_uk": "/ˈrez.ɪ.dənts/",
+        "ipa_us": "/ˈrez.ə.dənts/",
+        "syllables": "res·i·dents",
+        "tip": "s 读 /z/，结尾 -dents（居民），勿与 residence（住所，-dence）混淆。",
+        "example": "Suggestions include quotas for local residents and walk-in visitors."
+      }
+    ]
+  },
+  {
+    "id": "NA3",
+    "order": 3,
+    "type": "International news",
+    "shortTitle": "尼泊尔促游客回流",
+    "titleTemplate": "Anxious Tour Operators {{1}} Tourists to Return",
+    "source": "SCMP",
+    "paragraphs": [
+      "Tourism, a crucial (=important) {{2}} of Nepal's economy, has {{3}} (=suffered) multiple shocks, from Covid-19 disruptions to the Iran war and now August's {{4}} (=disastrous) flooding has affected the industry once more.",
+      "On 26 August 2026, the aftermath of the country's {{5}} (=fatal) flooding affected international visitor bookings and raised fears of cancellations. In response to this, tourism {{6}} and high-level government officials have shared safety updates for major hiking trails and recommended {{7}} routes around affected areas. Ahead of Nepal's peak tourism season, the foreign minister of Nepal urges visitors to refrain from (=avoid) cancelling their trips, {{8}} them that Nepal is safe and ready for them."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "crucial = important（关键的）；endured = suffered（遭受）；catastrophic = disastrous（灾难性的）；deadly = fatal（致命的）；refrain from = avoid（避免）"
+      },
+      {
+        "label": "重复高频词",
+        "text": "catastrophic 在 NA3 与 NA4 连续出现；urge 在 NA3 与 NA6（urged）均出现！"
+      },
+      {
+        "label": "易错提醒",
+        "text": "deadly 虽然以 -ly 结尾但为形容词；reassuring 含双写 s（来自 assure，勿混 ensure）。"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "urge",
+        "base": "urge",
+        "pos": "v.",
+        "meaning": "敦促",
+        "ipa_uk": "/ɜːdʒ/",
+        "ipa_us": "/ɝːdʒ/",
+        "syllables": "urge",
+        "tip": "原文标题首字母大写为 Urge；常用 urge sb. to do sth.（NA6 亦考到过去式 urged）。",
+        "example": "Anxious tour operators urge tourists to return to Nepal."
+      },
+      {
+        "num": 2,
+        "word": "pillar",
+        "base": "pillar",
+        "pos": "n.",
+        "meaning": "支柱",
+        "ipa_uk": "/ˈpɪl.ər/",
+        "ipa_us": "/ˈpɪl.ɚ/",
+        "syllables": "pil·lar",
+        "tip": "双写 l，结尾是 -ar（不是 -er）；比喻搭配 a pillar of the economy（经济支柱）。",
+        "example": "Tourism is a crucial pillar of Nepal's economy."
+      },
+      {
+        "num": 3,
+        "word": "endured",
+        "base": "endure",
+        "pos": "v. (p.p.)",
+        "meaning": "遭受",
+        "ipa_uk": "/ɪnˈdjʊəd/",
+        "ipa_us": "/ɪnˈdʊrd/",
+        "syllables": "en·dured",
+        "tip": "同义词 suffered；重音在第二音节 -dured，句中为现在完成时 has endured。",
+        "example": "Tourism has endured multiple shocks, from Covid-19 disruptions to the Iran war."
+      },
+      {
+        "num": 4,
+        "word": "catastrophic",
+        "base": "catastrophic",
+        "pos": "adj.",
+        "meaning": "災難性的",
+        "ipa_uk": "/ˌkæt.əˈstrɒf.ɪk/",
+        "ipa_us": "/ˌkæt̬.əˈstrɑː.fɪk/",
+        "syllables": "cat·a·stroph·ic",
+        "tip": "⚠️ 必考连环词（NA3 与 NA4 均出现）！同义词 disastrous；ph 发 /f/。",
+        "example": "August's catastrophic flooding has affected the industry once more."
+      },
+      {
+        "num": 5,
+        "word": "deadly",
+        "base": "deadly",
+        "pos": "adj.",
+        "meaning": "致命的",
+        "ipa_uk": "/ˈded.li/",
+        "ipa_us": "/ˈded.li/",
+        "syllables": "dead·ly",
+        "tip": "⚠️ 词性提醒：虽然以 -ly 结尾，但它是形容词（=fatal），不是副词！",
+        "example": "The aftermath of the country's deadly flooding affected international visitor bookings."
+      },
+      {
+        "num": 6,
+        "word": "associations",
+        "base": "association",
+        "pos": "n. (pl.)",
+        "meaning": "協會",
+        "ipa_uk": "/əˌsəʊ.siˈeɪ.ʃənz/",
+        "ipa_us": "/əˌsoʊ.siˈeɪ.ʃənz/",
+        "syllables": "as·so·ci·a·tions",
+        "tip": "开头双写 s（as-so-ci-a-tions），复数加 s；常指行业或专业协会。",
+        "example": "Tourism associations and high-level government officials have shared safety updates."
+      },
+      {
+        "num": 7,
+        "word": "alternative",
+        "base": "alternative",
+        "pos": "adj.",
+        "meaning": "可替代的",
+        "ipa_uk": "/ɒlˈtɜː.nə.tɪv/",
+        "ipa_us": "/ɑːlˈtɝː.nə.t̬ɪv/",
+        "syllables": "al·ter·na·tive",
+        "tip": "留意中间拼写 -ter-na-tive；常见搭配 alternative routes（可替代路线）。",
+        "example": "Officials recommended alternative routes around affected areas."
+      },
+      {
+        "num": 8,
+        "word": "reassuring",
+        "base": "reassure",
+        "pos": "v.-ing",
+        "meaning": "使安心",
+        "ipa_uk": "/ˌriː.əˈʃʊə.rɪŋ/",
+        "ipa_us": "/ˌriː.əˈʃʊr.ɪŋ/",
+        "syllables": "re·as·sur·ing",
+        "tip": "re + assure（双写 s，去 e 加 -ing）；勿与 ensure（确保）、insure（投保）混淆。",
+        "example": "The foreign minister urged visitors to keep their trips, reassuring them that Nepal is safe."
+      }
+    ]
+  },
+  {
+    "id": "NA4",
+    "order": 4,
+    "type": "International news",
+    "shortTitle": "尼中洪灾敲气候警钟",
+    "titleTemplate": "Nepal and China Floods Highlight Growing Climate {{1}}",
+    "source": "SCMP",
+    "paragraphs": [
+      "The {{2}} mudslide shows us that climate risk is more {{3}} than we think. For a long time, the {{4}} risk remains sea-level rise. Coastal megacities like Shanghai are investing heavily in sea walls.",
+      "The second climate risk is extreme rainfall and the flooding it brings. The third is severe (= very serious) and {{5}}, coupled with (=and/ together with) record-breaking heatwaves. A fourth {{6}} has {{7}}: warming climates trigger (= cause) {{8}} ice, snow, and meltwater hazards (=catastrophes/ dangers)."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "severe = very serious（严重的）；coupled with = and / together with（伴随/加上）；trigger = cause（引发）；hazards = catastrophes / dangers（危害）"
+      },
+      {
+        "label": "英/美拼写",
+        "text": "destabilised（英，原文使用）= destabilized（美），本测验两者皆判定正确！"
+      },
+      {
+        "label": "拼写与高频提醒",
+        "text": "catastrophic 再次出现（同 NA3）；persistent drought 中的 drought 含 -ought（读 /draʊt/）。"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "crisis",
+        "base": "crisis",
+        "pos": "n.",
+        "meaning": "危機",
+        "ipa_uk": "/ˈkraɪ.sɪs/",
+        "ipa_us": "/ˈkraɪ.sɪs/",
+        "syllables": "cri·sis",
+        "tip": "原文标题首字母大写为 Crisis；单数结尾 -is，复数不规则变为 crises（-es）。",
+        "example": "Nepal and China floods highlight the growing climate crisis."
+      },
+      {
+        "num": 2,
+        "word": "catastrophic",
+        "base": "catastrophic",
+        "pos": "adj.",
+        "meaning": "災難性的",
+        "ipa_uk": "/ˌkæt.əˈstrɒf.ɪk/",
+        "ipa_us": "/ˌkæt̬.əˈstrɑː.fɪk/",
+        "syllables": "cat·a·stroph·ic",
+        "tip": "⚠️ 与 NA3 重复必考！拼写 cat-a-stroph-ic（ph 发 /f/），意为“灾难性的”。",
+        "example": "The catastrophic mudslide shows us that climate risk is more complicated than we think."
+      },
+      {
+        "num": 3,
+        "word": "complicated",
+        "base": "complicated",
+        "pos": "adj.",
+        "meaning": "複雜的",
+        "ipa_uk": "/ˈkɒm.plɪ.keɪ.tɪd/",
+        "ipa_us": "/ˈkɑːm.plə.keɪ.t̬ɪd/",
+        "syllables": "com·pli·cat·ed",
+        "tip": "同义词 complex；动词为 complicate，留意中间是 -pli-cat-ed。",
+        "example": "The mudslide shows us that climate risk is more complicated than we think."
+      },
+      {
+        "num": 4,
+        "word": "iconic",
+        "base": "iconic",
+        "pos": "adj.",
+        "meaning": "最具代表性的",
+        "ipa_uk": "/aɪˈkɒn.ɪk/",
+        "ipa_us": "/aɪˈkɑː.nɪk/",
+        "syllables": "i·con·ic",
+        "tip": "来自 icon（标志/代表）+ ic；重音在第二音节 -con-。",
+        "example": "For a long time, the iconic risk remains sea-level rise."
+      },
+      {
+        "num": 5,
+        "word": "persistent drought",
+        "base": "persistent drought",
+        "pos": "n. phr.",
+        "meaning": "持續乾旱",
+        "ipa_uk": "/pəˈsɪs.tənt draʊt/",
+        "ipa_us": "/pɚˈsɪs.tənt draʊt/",
+        "syllables": "per·sis·tent drought",
+        "tip": "⚠️ 易错拼写！persistent 结尾是 -tent；drought 含 -ought（读 /draʊt/）。",
+        "example": "The third climate risk is severe and persistent drought, coupled with record-breaking heatwaves."
+      },
+      {
+        "num": 6,
+        "word": "threat",
+        "base": "threat",
+        "pos": "n.",
+        "meaning": "威脅",
+        "ipa_uk": "/θret/",
+        "ipa_us": "/θret/",
+        "syllables": "threat",
+        "tip": "ea 发短音 /e/（读 /θret/）；动词形式为 threaten。",
+        "example": "A fourth threat has emerged as warming climates trigger ice hazards."
+      },
+      {
+        "num": 7,
+        "word": "emerged",
+        "base": "emerge",
+        "pos": "v. (p.p.)",
+        "meaning": "浮現",
+        "ipa_uk": "/ɪˈmɜːdʒd/",
+        "ipa_us": "/ɪˈmɝːdʒd/",
+        "syllables": "e·merged",
+        "tip": "重音在第二音节 -merged；句中为现在完成时 has emerged，勿漏 d。",
+        "example": "A fourth threat has emerged as warming climates destabilise ice and snow."
+      },
+      {
+        "num": 8,
+        "word": "destabilised",
+        "base": "destabilise",
+        "alt": [
+          "destabilized"
+        ],
+        "pos": "adj. / v. (p.p.)",
+        "meaning": "不穩定的",
+        "ipa_uk": "/ˌdiːˈsteɪ.bɪ.laɪzd/",
+        "ipa_us": "/ˌdiːˈsteɪ.bə.laɪzd/",
+        "syllables": "de·sta·bi·lised",
+        "tip": "⚠️ 英/美拼写：原文用英式 destabilised（s），美式 destabilized（z）测验皆判对；de + stabil + ised。",
+        "example": "Warming climates trigger destabilised ice, snow, and meltwater hazards."
+      }
+    ]
+  },
+  {
+    "id": "NA5",
+    "order": 5,
+    "type": "Local news",
+    "shortTitle": "港足首夺东盟杯",
+    "titleTemplate": "HK team clinch first FIFA ASEAN Cup",
+    "source": "Bastille Post",
+    "paragraphs": [
+      "Secretary for Culture, Sports and Tourism Rosanna Law {{1}} the Hong Kong, China Football Team on winning the FIFA ASEAN Challenge Cup 2026 (Division 2). Playing at Kai Tak Stadium, Hong Kong {{2}} Cambodia 2-0 before nearly 32,000 cheering fans to {{3}} their first FIFA-organized cup title.",
+      "She continued that over the {{4}} week, several Southeast Asian national teams had {{5}} in Hong Kong to compete. She expressed hope that the {{6}} had brought local fans and visiting tourists a top-tier (=excellent) spectator experience, while also {{7}} to the world Hong Kong's unique appeal (=attraction) as a {{8}} of international sports events."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "top-tier = excellent（顶尖的）；appeal = attraction（吸引力）"
+      },
+      {
+        "label": "词性延伸",
+        "text": "appealing (adj.) = attractive (adj.)（有吸引力的）"
+      },
+      {
+        "label": "常用搭配",
+        "text": "congratulate sb. on (doing) sth.（祝贺某人某事）"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "congratulated",
+        "base": "congratulate",
+        "pos": "v. (p.t.)",
+        "meaning": "祝賀",
+        "ipa_uk": "/kənˈɡrætʃ.u.leɪ.tɪd/",
+        "ipa_us": "/kənˈɡrætʃ.ə.leɪ.t̬ɪd/",
+        "syllables": "con·grat·u·lat·ed",
+        "tip": "注意中间是 -grat-u-lat-ed，重音在第二音节；后接介词 on。",
+        "example": "Secretary for Culture, Sports and Tourism Rosanna Law congratulated the Hong Kong, China Football Team on winning the FIFA ASEAN Challenge Cup 2026 (Division 2)."
+      },
+      {
+        "num": 2,
+        "word": "defeated",
+        "base": "defeat",
+        "pos": "v. (p.t.)",
+        "meaning": "擊敗",
+        "ipa_uk": "/dɪˈfiː.tɪd/",
+        "ipa_us": "/dɪˈfiː.tɪd/",
+        "syllables": "de·feat·ed",
+        "tip": "ea 发长音 /iː/；过去式直接加 -ed。",
+        "example": "Playing at Kai Tak Stadium, Hong Kong defeated Cambodia 2-0 before nearly 32,000 cheering fans."
+      },
+      {
+        "num": 3,
+        "word": "clinch",
+        "base": "clinch",
+        "pos": "v.",
+        "meaning": "贏得",
+        "ipa_uk": "/klɪntʃ/",
+        "ipa_us": "/klɪntʃ/",
+        "syllables": "clinch",
+        "tip": "常见于体育新闻：clinch a title / cup（锁定、赢得冠军）。",
+        "example": "Hong Kong defeated Cambodia 2-0 before nearly 32,000 cheering fans to clinch their first FIFA-organized cup title."
+      },
+      {
+        "num": 4,
+        "word": "preceding",
+        "base": "precede",
+        "pos": "adj.",
+        "meaning": "之前的",
+        "ipa_uk": "/prɪˈsiː.dɪŋ/",
+        "ipa_us": "/prɪˈsiː.dɪŋ/",
+        "syllables": "pre·ced·ing",
+        "tip": "⚠️ 易错！是 preceding（之前的，pre-ce-ding），不是 proceeding（继续/进行）。",
+        "example": "She continued that over the preceding week, several Southeast Asian national teams had gathered in Hong Kong to compete."
+      },
+      {
+        "num": 5,
+        "word": "gathered",
+        "base": "gather",
+        "pos": "v. (p.p.)",
+        "meaning": "聚集",
+        "ipa_uk": "/ˈɡæð.əd/",
+        "ipa_us": "/ˈɡæð.ɚd/",
+        "syllables": "gath·ered",
+        "tip": "th 发浊音 /ð/；句中为过去完成时 had gathered。",
+        "example": "Over the preceding week, several Southeast Asian national teams had gathered in Hong Kong to compete."
+      },
+      {
+        "num": 6,
+        "word": "mega event",
+        "base": "mega event",
+        "pos": "n. phr.",
+        "meaning": "大型盛事",
+        "ipa_uk": "/ˈmeɡ.ə ɪˈvent/",
+        "ipa_us": "/ˈmeɡ.ə ɪˈvent/",
+        "syllables": "me·ga e·vent",
+        "tip": "两词分开写；复数为 mega events，香港新闻高频词。",
+        "example": "She expressed hope that the mega event had brought local fans and visiting tourists a top-tier spectator experience."
+      },
+      {
+        "num": 7,
+        "word": "showcasing",
+        "base": "showcase",
+        "pos": "v.-ing",
+        "meaning": "展現",
+        "ipa_uk": "/ˈʃəʊ.keɪ.sɪŋ/",
+        "ipa_us": "/ˈʃoʊ.keɪ.sɪŋ/",
+        "syllables": "show·cas·ing",
+        "tip": "showcase 去 e 加 -ing；原词是一个词连写。",
+        "example": "She expressed hope that the mega event had brought a top-tier experience, while also showcasing to the world Hong Kong's unique appeal."
+      },
+      {
+        "num": 8,
+        "word": "capital",
+        "base": "capital",
+        "pos": "n.",
+        "meaning": "之都",
+        "ipa_uk": "/ˈkæp.ɪ.təl/",
+        "ipa_us": "/ˈkæp.ə.t̬əl/",
+        "syllables": "cap·i·tal",
+        "tip": "除“首都”外也指“……之都”；结尾是 -tal，勿误写成 capitol。",
+        "example": "She hoped it showcased Hong Kong's unique appeal as a capital of international sports events."
+      }
+    ]
+  },
+  {
+    "id": "NA6",
+    "order": 6,
+    "type": "Local news",
+    "shortTitle": "港8岁童近视预警",
+    "titleTemplate": "66% of Hong Kong's 8-year-olds could be {{1}} by 2028, experts warn",
+    "source": "SCMP",
+    "paragraphs": [
+      "The Hong Kong Association of Private Practice Optometrists released {{2}} on Sunday from a screening (=eye check) of more than 3,500 {{3}} at eight primary schools conducted (=carried out) between November and May, urging parents to begin comprehensive eye checks when children turn three.",
+      "The association {{4}} parents to start regular comprehensive eye checks from age three to catch problems early. It also {{5}} families to spend more time outdoors, {{6}}, maintain proper reading distance and {{7}}, and {{8}} children get enough rest.",
+      "It called on the government to establish policies to manage children's short-sightedness and enhance (=improve) public education."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "screening = eye check（检查）；conducted = carried out（进行）；enhance = improve（提升）"
+      },
+      {
+        "label": "词形提示",
+        "text": "advise (v. 建议，读 /z/) ≠ advice (n. 建议，读 /s/)；short-sighted (adj.) → short-sightedness (n.)"
+      },
+      {
+        "label": "讲义拼写纠正",
+        "text": "原笔记中的 short-sited 应为 short-sighted（视力 sight，不是地点 site）！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "short-sighted",
+        "base": "short-sighted",
+        "pos": "adj.",
+        "meaning": "近視的",
+        "ipa_uk": "/ˌʃɔːtˈsaɪ.tɪd/",
+        "ipa_us": "/ˌʃɔːrtˈsaɪ.t̬ɪd/",
+        "syllables": "short-sight·ed",
+        "tip": "⚠️ 易错！原笔记曾写成 sited，正确是 short-sighted（带连字符与 gh）！",
+        "example": "66% of Hong Kong's 8-year-olds could be short-sighted by 2028, experts warn."
+      },
+      {
+        "num": 2,
+        "word": "findings",
+        "base": "finding",
+        "pos": "n. (pl.)",
+        "meaning": "發現",
+        "ipa_uk": "/ˈfaɪn.dɪŋz/",
+        "ipa_us": "/ˈfaɪn.dɪŋz/",
+        "syllables": "find·ings",
+        "tip": "表示“调查发现/研究结果”时通常用复数 findings，勿漏 s。",
+        "example": "The Hong Kong Association of Private Practice Optometrists released findings on Sunday from a screening of more than 3,500 pupils."
+      },
+      {
+        "num": 3,
+        "word": "pupils",
+        "base": "pupil",
+        "pos": "n. (pl.)",
+        "meaning": "學生",
+        "ipa_uk": "/ˈpjuː.pəlz/",
+        "ipa_us": "/ˈpjuː.pəlz/",
+        "syllables": "pu·pils",
+        "tip": "指小学生（primary school pupils）；另一义为眼睛“瞳孔”。",
+        "example": "The findings came from a screening of more than 3,500 pupils at eight primary schools."
+      },
+      {
+        "num": 4,
+        "word": "urged",
+        "base": "urge",
+        "pos": "v. (p.t.)",
+        "meaning": "敦促",
+        "ipa_uk": "/ɜːdʒd/",
+        "ipa_us": "/ɝːdʒd/",
+        "syllables": "urged",
+        "tip": "常用结构 urge sb. to do sth.；单音节词，结尾 -d 轻读。",
+        "example": "The association urged parents to start regular comprehensive eye checks from age three to catch problems early."
+      },
+      {
+        "num": 5,
+        "word": "advised",
+        "base": "advise",
+        "pos": "v. (p.t.)",
+        "meaning": "建議",
+        "ipa_uk": "/ədˈvaɪzd/",
+        "ipa_us": "/ədˈvaɪzd/",
+        "syllables": "ad·vised",
+        "tip": "⚠️ 动词是 advised（s 读 /z/），名词才是 advice（不可数，c 读 /s/）。",
+        "example": "It also advised families to spend more time outdoors."
+      },
+      {
+        "num": 6,
+        "word": "limit screen time",
+        "base": "limit screen time",
+        "pos": "v. phr.",
+        "meaning": "限制螢幕使用時間",
+        "ipa_uk": "/ˈlɪm.ɪt skriːn taɪm/",
+        "ipa_us": "/ˈlɪm.ɪt skriːn taɪm/",
+        "syllables": "lim·it screen time",
+        "tip": "三个单词分开写；注意 screen 双写 e，time 为不可数名词。",
+        "example": "It also advised families to spend more time outdoors, limit screen time, and maintain proper reading distance."
+      },
+      {
+        "num": 7,
+        "word": "posture",
+        "base": "posture",
+        "pos": "n.",
+        "meaning": "姿勢",
+        "ipa_uk": "/ˈpɒs.tʃər/",
+        "ipa_us": "/ˈpɑːs.tʃɚ/",
+        "syllables": "pos·ture",
+        "tip": "结尾 -ture 发 /tʃər/ 或 /tʃɚ/（同 picture / nature）。",
+        "example": "Families should maintain proper reading distance and posture."
+      },
+      {
+        "num": 8,
+        "word": "ensure",
+        "base": "ensure",
+        "pos": "v.",
+        "meaning": "確保",
+        "ipa_uk": "/ɪnˈʃɔːr/",
+        "ipa_us": "/ɪnˈʃʊr/",
+        "syllables": "en·sure",
+        "tip": "注意是 ensure（确保），勿混淆 insure（投保）或 assure（向某人保证）。",
+        "example": "Parents should ensure children get enough rest."
+      }
+    ]
+  },
+  {
+    "id": "NA7",
+    "order": 7,
+    "type": "International news",
+    "shortTitle": "俄实验室人员身亡",
+    "titleTemplate": "Russia says no risk of an {{1}} following (=after) plague {{2}} worker's death",
+    "source": "SCMP",
+    "paragraphs": [
+      "Russian authorities say the 28-year-old laboratory worker died on Friday from {{3}}, but the cause has not yet been confirmed. The case has {{4}} international concern (=worry), including from US President Donald Trump. About 200 people were {{5}} placed in {{6}} as a precaution.",
+      "Russia's health {{7}} said in a statement that it was {{8}} precautionary measures. It said it had found no epidemic risk and had shared the latest information with the WHO."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "following = after（在……之后）；concern = worry（担忧）"
+      },
+      {
+        "label": "听力/拼写大坑",
+        "text": "pneumonia 开头 p 不发音！winding down 中的 wind 读 /waɪnd/（不是风 /wɪnd/），且勿漏写 n！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "epidemic",
+        "base": "epidemic",
+        "pos": "n.",
+        "meaning": "疫情",
+        "ipa_uk": "/ˌep.ɪˈdem.ɪk/",
+        "ipa_us": "/ˌep.əˈdem.ɪk/",
+        "syllables": "ep·i·dem·ic",
+        "tip": "主重音在第三音节 -dem-；区别于 pandemic（全球大流行）。",
+        "example": "Russia says no risk of an epidemic following plague institute worker's death."
+      },
+      {
+        "num": 2,
+        "word": "institute",
+        "base": "institute",
+        "pos": "n.",
+        "meaning": "研究所",
+        "ipa_uk": "/ˈɪn.stɪ.tjuːt/",
+        "ipa_us": "/ˈɪn.stə.tuːt/",
+        "syllables": "in·sti·tute",
+        "tip": "重音在第一音节 in-，注意中间拼写 -sti-tute。",
+        "example": "Russia says no risk of an epidemic following plague institute worker's death."
+      },
+      {
+        "num": 3,
+        "word": "pneumonia",
+        "base": "pneumonia",
+        "pos": "n.",
+        "meaning": "肺炎",
+        "ipa_uk": "/njuːˈməʊ.ni.ə/",
+        "ipa_us": "/nuːˈmoʊ.njə/",
+        "syllables": "pneu·mo·ni·a",
+        "tip": "⚠️ 必考易错！开头字母 p 不发音，拼写是 p-n-e-u-m-o-n-i-a！",
+        "example": "Russian authorities say the 28-year-old laboratory worker died on Friday from pneumonia."
+      },
+      {
+        "num": 4,
+        "word": "prompted",
+        "base": "prompt",
+        "pos": "v. (p.p.)",
+        "meaning": "引起",
+        "ipa_uk": "/ˈprɒmp.tɪd/",
+        "ipa_us": "/ˈprɑːmp.tɪd/",
+        "syllables": "prompt·ed",
+        "tip": "注意有 m 和 p（pr-o-m-p-t）；句中为现在完成时 has prompted。",
+        "example": "The case has prompted international concern, including from US President Donald Trump."
+      },
+      {
+        "num": 5,
+        "word": "initially",
+        "base": "initially",
+        "pos": "adv.",
+        "meaning": "最初",
+        "ipa_uk": "/ɪˈnɪʃ.əl.i/",
+        "ipa_us": "/ɪˈnɪʃ.əl.i/",
+        "syllables": "in·i·tial·ly",
+        "tip": "initial + ly，双写 l；注意 -ti- 发 /ʃ/。",
+        "example": "About 200 people were initially placed in quarantine as a precaution."
+      },
+      {
+        "num": 6,
+        "word": "quarantine",
+        "base": "quarantine",
+        "pos": "n.",
+        "meaning": "隔離檢疫",
+        "ipa_uk": "/ˈkwɒr.ən.tiːn/",
+        "ipa_us": "/ˈkwɔːr.ən.tiːn/",
+        "syllables": "quar·an·tine",
+        "tip": "结尾 -tine 发长音 /tiːn/，搭配 in quarantine / placed in quarantine。",
+        "example": "About 200 people were initially placed in quarantine as a precaution."
+      },
+      {
+        "num": 7,
+        "word": "watchdog",
+        "base": "watchdog",
+        "pos": "n.",
+        "meaning": "監察機構",
+        "ipa_uk": "/ˈwɒtʃ.dɒɡ/",
+        "ipa_us": "/ˈwɑːtʃ.dɑːɡ/",
+        "syllables": "watch·dog",
+        "tip": "合成词连写（无空格无连字符），新闻中常指政府或行业监管机构。",
+        "example": "Russia's health watchdog said in a statement that it was winding down precautionary measures."
+      },
+      {
+        "num": 8,
+        "word": "winding down",
+        "base": "wind down",
+        "pos": "phr. v. (-ing)",
+        "meaning": "減少",
+        "ipa_uk": "/ˈwaɪn.dɪŋ daʊn/",
+        "ipa_us": "/ˈwaɪn.dɪŋ daʊn/",
+        "syllables": "wind·ing down",
+        "tip": "⚠️ 听力&拼写双重陷阱！原笔记漏了 n 写成 widing，正确是 winding down；wind 读 /waɪnd/（同 find），不读风 /wɪnd/！",
+        "example": "Russia's health watchdog said in a statement that it was winding down precautionary measures."
+      }
+    ]
+  },
+  {
+    "id": "NA8",
+    "order": 8,
+    "type": "International news",
+    "shortTitle": "AI数据中心带动蓝领就业",
+    "titleTemplate": "The blue-collar job market is {{1}} {{2}} data centres in the U.S.A.",
+    "source": "CNBC",
+    "paragraphs": [
+      "When most people think of AI and jobs, they often think about which jobs are most likely to be replaced in 10 years; however, the AI boom has benefited some {{3}}.",
+      "The construction and maintenance (=repair) of data centers are requiring a new generation of {{4}} workers, ranging from {{5}} and {{6}} workers to truckers. The skilled jobs often come with attractive pay. An {{7}} technician can earn $40,000 to $60,000, with {{8}} electricians earning $100,000 and above."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "maintenance = repair（维修）；professions = occupations / jobs（职业）"
+      },
+      {
+        "label": "写作句型（举例）",
+        "text": "such as / including / ranging from ... to ... / ..., etc. / and so on / to name but a few"
+      },
+      {
+        "label": "讲义拼写纠正",
+        "text": "原笔记 electritions 应为 electricians（结尾 -cians，不是 -tions）！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "booming",
+        "base": "boom",
+        "pos": "v.-ing / adj.",
+        "meaning": "迅速發展",
+        "ipa_uk": "/ˈbuː.mɪŋ/",
+        "ipa_us": "/ˈbuː.mɪŋ/",
+        "syllables": "boom·ing",
+        "tip": "双写 o 发长音 /uː/；相关名词搭配 the AI boom。",
+        "example": "The blue-collar job market is booming thanks to data centres in the U.S.A."
+      },
+      {
+        "num": 2,
+        "word": "thanks to",
+        "base": "thanks to",
+        "pos": "prep. phr.",
+        "meaning": "因為",
+        "ipa_uk": "/ˈθæŋks tuː/",
+        "ipa_us": "/ˈθæŋks tuː/",
+        "syllables": "thanks to",
+        "tip": "注意 thanks 有 s，后面接名词/动名词，多用于积极原因。",
+        "example": "The blue-collar job market is booming thanks to data centres in the U.S.A."
+      },
+      {
+        "num": 3,
+        "word": "professions",
+        "base": "profession",
+        "pos": "n. (pl.)",
+        "meaning": "職業",
+        "ipa_uk": "/prəˈfeʃ.ənz/",
+        "ipa_us": "/prəˈfeʃ.ənz/",
+        "syllables": "pro·fes·sions",
+        "tip": "一个 f，两个 s（pro-fes-sions）；同义词 occupations / jobs。",
+        "example": "However, the AI boom has benefited some professions."
+      },
+      {
+        "num": 4,
+        "word": "blue-collar",
+        "base": "blue-collar",
+        "pos": "adj.",
+        "meaning": "藍領階級的",
+        "ipa_uk": "/ˌbluːˈkɒl.ər/",
+        "ipa_us": "/ˌbluːˈkɑː.lɚ/",
+        "syllables": "blue-col·lar",
+        "tip": "带连字符，双写 l，结尾 -ar（不是 -er）；反义词 white-collar。",
+        "example": "The maintenance of data centers requires a new generation of blue-collar workers."
+      },
+      {
+        "num": 5,
+        "word": "electricians",
+        "base": "electrician",
+        "pos": "n. (pl.)",
+        "meaning": "電工",
+        "ipa_uk": "/ɪˌlekˈtrɪʃ.ənz/",
+        "ipa_us": "/ɪˌlekˈtrɪʃ.ənz/",
+        "syllables": "e·lec·tri·cians",
+        "tip": "⚠️ 易错！原笔记写成 electritions，正确是 electricians（结尾 -cians，如 musicians）。",
+        "example": "A new generation of workers is needed, ranging from electricians and construction workers to truckers."
+      },
+      {
+        "num": 6,
+        "word": "construction",
+        "base": "construction",
+        "pos": "n.",
+        "meaning": "建築",
+        "ipa_uk": "/kənˈstrʌk.ʃən/",
+        "ipa_us": "/kənˈstrʌk.ʃən/",
+        "syllables": "con·struc·tion",
+        "tip": "重音在 -struc-，动词为 construct。",
+        "example": "They range from electricians and construction workers to truckers."
+      },
+      {
+        "num": 7,
+        "word": "apprentice",
+        "base": "apprentice",
+        "pos": "n. / adj.",
+        "meaning": "學徒",
+        "ipa_uk": "/əˈpren.tɪs/",
+        "ipa_us": "/əˈpren.tɪs/",
+        "syllables": "ap·pren·tice",
+        "tip": "开头双写 p，结尾是 -tice（读 /tɪs/）。",
+        "example": "An apprentice technician can earn $40,000 to $60,000."
+      },
+      {
+        "num": 8,
+        "word": "experienced",
+        "base": "experienced",
+        "pos": "adj.",
+        "meaning": "有經驗的",
+        "ipa_uk": "/ɪkˈspɪə.ri.ənst/",
+        "ipa_us": "/ɪkˈspɪr.i.ənst/",
+        "syllables": "ex·pe·ri·enced",
+        "tip": "注意中间 -ri- 和末尾 -ced（读 /t/）；勿漏写末尾 d。",
+        "example": "An apprentice technician can earn $40,000 to $60,000, with experienced electricians earning $100,000 and above."
+      }
+    ]
+  },
+  {
+    "id": "NA9",
+    "order": 9,
+    "type": "Local news",
+    "shortTitle": "中大AI痴呆筛查",
+    "titleTemplate": "Chinese University of Hong Kong to offer free AI dementia {{1}} to 2,700 {{2}}",
+    "source": "SCMP",
+    "paragraphs": [
+      "The Chinese University of Hong Kong (CUHK) will launch a free, district-based dementia screening programme next year, using artificial intelligence (AI)-powered retinal imaging to {{3}} early signs of dementia in 2,700 older residents.",
+      "As Hong Kong's population ages, the number of dementia patients in Hong Kong is {{4}} to increase from 180,000 in 2026 to 240,000 in 2036. Co-director of the CUHK screening programme Vincent Mok argues that {{5}} before the onset of symptoms is {{6}} since many risk factors like social isolation and physical {{7}} can be minimized once detected.",
+      "The programme will first be {{8}} in Wong Tai Sin, but it is hoped that the programme will be launched in other districts."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "paramount = very important（至为重要的）；seniors = older residents（长者）"
+      },
+      {
+        "label": "语法提醒",
+        "text": "第 5 空后面谓语动词是 is，故用单数/不可数名词 intervention；原笔记造句：DSE is of paramount importance to me because I want to study in university."
+      },
+      {
+        "label": "重点动词变形",
+        "text": "projected（预计）、implemented（实施）、detect（探测）"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "screening",
+        "base": "screening",
+        "pos": "n.",
+        "meaning": "篩查",
+        "ipa_uk": "/ˈskriː.nɪŋ/",
+        "ipa_us": "/ˈskriː.nɪŋ/",
+        "syllables": "screen·ing",
+        "tip": "与 NA6 的 screening（眼科检查）同一词，双写 e。",
+        "example": "Chinese University of Hong Kong to offer free AI dementia screening to 2,700 seniors."
+      },
+      {
+        "num": 2,
+        "word": "seniors",
+        "base": "senior",
+        "pos": "n. (pl.)",
+        "meaning": "長者",
+        "ipa_uk": "/ˈsiː.ni.əz/",
+        "ipa_us": "/ˈsiː.njɚz/",
+        "syllables": "se·niors",
+        "tip": "与 senior citizens / older residents 同义，注意复数 s。",
+        "example": "Chinese University of Hong Kong to offer free AI dementia screening to 2,700 seniors."
+      },
+      {
+        "num": 3,
+        "word": "detect",
+        "base": "detect",
+        "pos": "v.",
+        "meaning": "探測",
+        "ipa_uk": "/dɪˈtekt/",
+        "ipa_us": "/dɪˈtekt/",
+        "syllables": "de·tect",
+        "tip": "重音在第二音节 -tect；名词是 detection，侦探是 detective。",
+        "example": "The programme uses AI-powered retinal imaging to detect early signs of dementia in 2,700 older residents."
+      },
+      {
+        "num": 4,
+        "word": "projected",
+        "base": "project",
+        "pos": "v. (p.p.)",
+        "meaning": "預計／預測",
+        "ipa_uk": "/prəˈdʒek.tɪd/",
+        "ipa_us": "/prəˈdʒek.tɪd/",
+        "syllables": "pro·ject·ed",
+        "tip": "动词读 /prəˈdʒekt/（重音在后），名词“项目”读 /ˈprɒdʒ.ekt/（重音在前）。",
+        "example": "The number of dementia patients in Hong Kong is projected to increase from 180,000 in 2026 to 240,000 in 2036."
+      },
+      {
+        "num": 5,
+        "word": "intervention",
+        "base": "intervention",
+        "pos": "n.",
+        "meaning": "干預",
+        "ipa_uk": "/ˌɪn.təˈven.ʃən/",
+        "ipa_us": "/ˌɪn.t̬ɚˈven.ʃən/",
+        "syllables": "in·ter·ven·tion",
+        "tip": "⚠️ 语法提示：后面谓语是 is，应填单数 intervention（不可数名词），勿误加 s。",
+        "example": "Vincent Mok argues that intervention before the onset of symptoms is of paramount importance."
+      },
+      {
+        "num": 6,
+        "word": "of paramount importance",
+        "base": "of paramount importance",
+        "pos": "adj. phr.",
+        "meaning": "至為重要",
+        "ipa_uk": "/əv ˈpær.ə.maʊnt ɪmˈpɔː.təns/",
+        "ipa_us": "/əv ˈper.ə.maʊnt ɪmˈpɔːr.təns/",
+        "syllables": "of par·a·mount im·por·tance",
+        "tip": "高级写作黄金短语 = very important；注意 importance 是名词（-tance）。",
+        "example": "Vincent Mok argues that intervention before the onset of symptoms is of paramount importance."
+      },
+      {
+        "num": 7,
+        "word": "inactivity",
+        "base": "inactivity",
+        "pos": "n.",
+        "meaning": "缺乏運動",
+        "ipa_uk": "/ˌɪn.ækˈtɪv.ə.ti/",
+        "ipa_us": "/ˌɪn.ækˈtɪv.ə.t̬i/",
+        "syllables": "in·ac·tiv·i·ty",
+        "tip": "in- + activity；文中搭配 physical inactivity（缺乏体力活动/运动）。",
+        "example": "Many risk factors like social isolation and physical inactivity can be minimized once detected."
+      },
+      {
+        "num": 8,
+        "word": "implemented",
+        "base": "implement",
+        "pos": "v. (p.p.)",
+        "meaning": "實施",
+        "ipa_uk": "/ˈɪm.plɪ.men.tɪd/",
+        "ipa_us": "/ˈɪm.plə.men.t̬ɪd/",
+        "syllables": "im·ple·ment·ed",
+        "tip": "重音在首音节 im-，注意拼写 im-ple-ment-ed，勿漏中间 l 和 n。",
+        "example": "The programme will first be implemented in Wong Tai Sin."
+      }
+    ]
+  },
+  {
+    "id": "NA10",
+    "order": 10,
+    "type": "Local news",
+    "shortTitle": "20家宠物餐厅被控",
+    "titleTemplate": "20 restaurants {{1}} for allowing dogs without {{2}} since scheme (=plan) launched (=started)",
+    "source": "SCMP",
+    "paragraphs": [
+      "Under the dog-friendly dining scheme, which aims at balancing {{3}} dining with food safety and public hygiene, 940 eateries (=restaurants) are permitted to welcome dogs. However, some restaurants {{4}} the {{5}} due to limited space, manpower constraints (=limitations), and {{6}} diners.",
+      "Since its launch in July, seven people have been prosecuted for bringing dogs into {{7}} eateries, and four for {{8}} pets, while 20 restaurants have been prosecuted for unlawfully allowing dogs onto their premises."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "scheme = plan（计划）；launched = started（推出）；eateries = restaurants（食肆）；constraints = limitations（限制）"
+      },
+      {
+        "label": "美/英拼写",
+        "text": "unauthorized（美，原文使用）= unauthorised（英），本测验两者皆判定正确！"
+      },
+      {
+        "label": "听力&易错陷阱",
+        "text": "permit 作名词重音在前 /ˈpɜː.mɪt/，动词在后 /pəˈmɪt/；unleashed 源自 leash（狗绳），不是 lease（租约）！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "prosecuted",
+        "base": "prosecute",
+        "pos": "v. (p.p.)",
+        "meaning": "起訴",
+        "ipa_uk": "/ˈprɒs.ɪ.kjuː.tɪd/",
+        "ipa_us": "/ˈprɑː.sə.kjuː.t̬ɪd/",
+        "syllables": "pros·e·cut·ed",
+        "tip": "重音在第一音节 pros-；中间是 -e-cut-，勿写成 perse- 或 pose-。",
+        "example": "20 restaurants were prosecuted for allowing dogs without permits since the scheme launched."
+      },
+      {
+        "num": 2,
+        "word": "permits",
+        "base": "permit",
+        "pos": "n. (pl.)",
+        "meaning": "特許證",
+        "ipa_uk": "/ˈpɜː.mɪts/",
+        "ipa_us": "/ˈpɝː.mɪts/",
+        "syllables": "per·mits",
+        "tip": "⚠️ 听力重音提示：名词“许可证”重音在前 /ˈpɜː.mɪt/；动词“允许”重音在后 /pəˈmɪt/。",
+        "example": "20 restaurants were prosecuted for allowing dogs without permits."
+      },
+      {
+        "num": 3,
+        "word": "pet-friendly",
+        "base": "pet-friendly",
+        "pos": "adj.",
+        "meaning": "寵物友好",
+        "ipa_uk": "/ˌpetˈfrend.li/",
+        "ipa_us": "/ˌpetˈfrend.li/",
+        "syllables": "pet-friend·ly",
+        "tip": "带连字符；friend 是 ie（不是 ei）。",
+        "example": "The scheme aims at balancing pet-friendly dining with food safety and public hygiene."
+      },
+      {
+        "num": 4,
+        "word": "withdrew from",
+        "base": "withdraw from",
+        "pos": "phr. v. (p.t.)",
+        "meaning": "由…退出",
+        "ipa_uk": "/wɪðˈdruː frɒm/",
+        "ipa_us": "/wɪðˈdruː frɑːm/",
+        "syllables": "with·drew from",
+        "tip": "不规则动词：withdraw → withdrew → withdrawn；后接介词 from。",
+        "example": "However, some restaurants withdrew from the initiative due to limited space."
+      },
+      {
+        "num": 5,
+        "word": "initiative",
+        "base": "initiative",
+        "pos": "n.",
+        "meaning": "新措施",
+        "ipa_uk": "/ɪˈnɪʃ.ə.tɪv/",
+        "ipa_us": "/ɪˈnɪʃ.ə.t̬ɪv/",
+        "syllables": "in·i·tia·tive",
+        "tip": "注意 -ti- 发 /ʃ/，结尾是 -ative（读 /ə.tɪv/）。",
+        "example": "Some restaurants withdrew from the initiative due to manpower constraints."
+      },
+      {
+        "num": 6,
+        "word": "cautious",
+        "base": "cautious",
+        "pos": "adj.",
+        "meaning": "謹慎的",
+        "ipa_uk": "/ˈkɔː.ʃəs/",
+        "ipa_us": "/ˈkɑː.ʃəs/",
+        "syllables": "cau·tious",
+        "tip": "⚠️ 易错！拼写是 cau-tious（读 /ˈkɔː.ʃəs/），不是 cushions（靠垫）。",
+        "example": "Some restaurants withdrew due to limited space, manpower constraints, and cautious diners."
+      },
+      {
+        "num": 7,
+        "word": "unauthorized",
+        "base": "unauthorized",
+        "pos": "adj.",
+        "meaning": "未經許可的",
+        "ipa_uk": "/ʌnˈɔː.θər.aɪzd/",
+        "ipa_us": "/ʌnˈɑː.θə.raɪzd/",
+        "syllables": "un·au·thor·ized",
+        "alt": [
+          "unauthorised"
+        ],
+        "tip": "un + author + ized（英式也可写作 unauthorised，测验中两者皆对）。",
+        "example": "Seven people have been prosecuted for bringing dogs into unauthorized eateries."
+      },
+      {
+        "num": 8,
+        "word": "unleashed",
+        "base": "unleashed",
+        "pos": "adj.",
+        "meaning": "未牽繩的",
+        "ipa_uk": "/ʌnˈliːʃt/",
+        "ipa_us": "/ʌnˈliːʃt/",
+        "syllables": "un·leashed",
+        "tip": "⚠️ 易错！是 leash（牵狗绳，sh），不是 lease（租约，se）！",
+        "example": "And four people were prosecuted for unleashed pets."
+      }
+    ]
+  },
+  {
+    "id": "NA11",
+    "order": 11,
+    "type": "International news",
+    "shortTitle": "日本夹公仔抓杂货",
+    "titleTemplate": "Why are Japan's claw machines offering {{1}} as prizes?",
+    "source": "SCMP",
+    "paragraphs": [
+      "Experts say the \"shop-and-play destinations\" trend is a response to {{2}} in Japan, where prices have {{3}} wage growth for years.",
+      "Amid a {{4}} wave of inflation, {{5}} in Japan's suburbs are filling claw machines with {{6}} like eggs, rice, and detergent. These destinations blend shopping with {{7}}, giving families a fun, {{8}} way to get essentials."
+    ],
+    "notes": [
+      {
+        "label": "高频搭配",
+        "text": "a response to inflation（应对通胀）；prices outpace wage growth（物价涨幅超过薪酬增长）"
+      },
+      {
+        "label": "拼写陷阱",
+        "text": "necessities 只有 1 个 c、2 个 s（n-e-c-e-s-s-i-t-i-e-s）；cost-effective 记得加连字符！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "groceries",
+        "base": "grocery",
+        "pos": "n. (pl.)",
+        "meaning": "食品雜貨",
+        "ipa_uk": "/ˈɡrəʊ.sər.iz/",
+        "ipa_us": "/ˈɡroʊ.sɚ.iz/",
+        "syllables": "gro·cer·ies",
+        "tip": "grocery 去 y 变 -ies；平时说“买杂货”几乎都用复数 groceries。",
+        "example": "Why are Japan's claw machines offering groceries as prizes?"
+      },
+      {
+        "num": 2,
+        "word": "inflation",
+        "base": "inflation",
+        "pos": "n.",
+        "meaning": "通貨膨脹",
+        "ipa_uk": "/ɪnˈfleɪ.ʃən/",
+        "ipa_us": "/ɪnˈfleɪ.ʃən/",
+        "syllables": "in·fla·tion",
+        "tip": "重音在 -fla-，动词 inflate（膨胀/充气）；反义 deflation。",
+        "example": "Experts say the trend is a response to inflation in Japan."
+      },
+      {
+        "num": 3,
+        "word": "outpaced",
+        "base": "outpace",
+        "pos": "v. (p.p.)",
+        "meaning": "超過",
+        "ipa_uk": "/ˌaʊtˈpeɪst/",
+        "ipa_us": "/ˌaʊtˈpeɪst/",
+        "syllables": "out·paced",
+        "tip": "out + pace（速度）+ d = 超过（增长速度）；句中为 have outpaced。",
+        "example": "In Japan, prices have outpaced wage growth for years."
+      },
+      {
+        "num": 4,
+        "word": "prolonged",
+        "base": "prolonged",
+        "pos": "adj.",
+        "meaning": "持續的",
+        "ipa_uk": "/prəˈlɒŋd/",
+        "ipa_us": "/prəˈlɔːŋd/",
+        "syllables": "pro·longed",
+        "tip": "来自 pro + long（长）+ ed = 长期持续的。",
+        "example": "Amid a prolonged wave of inflation, arcades are changing their prizes."
+      },
+      {
+        "num": 5,
+        "word": "arcades",
+        "base": "arcade",
+        "pos": "n. (pl.)",
+        "meaning": "娛樂場所",
+        "ipa_uk": "/ɑːˈkeɪdz/",
+        "ipa_us": "/ɑːrˈkeɪdz/",
+        "syllables": "ar·cades",
+        "tip": "指游戏机室/夹公仔机店；重音在第二音节 -cades。",
+        "example": "Arcades in Japan's suburbs are filling claw machines with everyday items."
+      },
+      {
+        "num": 6,
+        "word": "daily necessities",
+        "base": "daily necessity",
+        "pos": "n. phr. (pl.)",
+        "meaning": "日常必需品",
+        "ipa_uk": "/ˌdeɪ.li nəˈses.ə.tiz/",
+        "ipa_us": "/ˌdeɪ.li nəˈses.ə.t̬iz/",
+        "syllables": "dai·ly ne·ces·si·ties",
+        "tip": "⚠️ 经典拼写陷阱！necessities 记忆口诀：1 件外套（c）配 2 只袜子（ss）。",
+        "example": "Arcades are filling claw machines with daily necessities like eggs, rice, and detergent."
+      },
+      {
+        "num": 7,
+        "word": "entertainment",
+        "base": "entertainment",
+        "pos": "n.",
+        "meaning": "娛樂活動",
+        "ipa_uk": "/ˌen.təˈteɪn.mənt/",
+        "ipa_us": "/ˌen.t̬ɚˈteɪn.mənt/",
+        "syllables": "en·ter·tain·ment",
+        "tip": "entertain + ment，不可数名词，重音在 -tain-。",
+        "example": "These destinations blend shopping with entertainment."
+      },
+      {
+        "num": 8,
+        "word": "cost-effective",
+        "base": "cost-effective",
+        "pos": "adj.",
+        "meaning": "經濟實惠的",
+        "ipa_uk": "/ˌkɒst.ɪˈfek.tɪv/",
+        "ipa_us": "/ˌkɑːst.ɪˈfek.tɪv/",
+        "syllables": "cost-ef·fec·tive",
+        "tip": "带连字符；双写 f（ef-fec-tive），意思是“划算/具成本效益”。",
+        "example": "These destinations give families a fun, cost-effective way to get essentials."
+      }
+    ]
+  },
+  {
+    "id": "NA12",
+    "order": 12,
+    "type": "International news",
+    "shortTitle": "法国大规模罢工游行",
+    "titleTemplate": "Mass protests sweep France again, as workers strike and march for 'dignified wage'",
+    "source": "SCMP",
+    "paragraphs": [
+      "Hundreds of thousands of workers and students joined protests across France, demanding higher {{1}} and government action to ease (=reduce) the {{2}}. While most demonstrations remained peaceful, clashes with police in several cities led to hundreds of arrests and dozens of {{3}}.",
+      "The protests, which were supported by labour unions and inspired by student movements spreading across Europe, highlighted growing concerns about {{4}} and {{5}}. Disrupting schools, transport services, and {{6}}, the {{7}} strikes also called for tax reforms and fairer opportunities (=chances) for ordinary citizens struggling to {{8}}."
+    ],
+    "notes": [
+      {
+        "label": "同义词",
+        "text": "ease = reduce（缓解/减少）；opportunities = chances（机会）"
+      },
+      {
+        "label": "词性大坑",
+        "text": "第 7 空修饰名词 strikes，必须用形容词 nationwide（全国性的）！原笔记写的 nationally 是副词，不适用！"
+      },
+      {
+        "label": "习惯用语",
+        "text": "make ends meet（维持生计/收支平衡），留意 ends 必须加 s！"
+      }
+    ],
+    "words": [
+      {
+        "num": 1,
+        "word": "wages",
+        "base": "wage",
+        "pos": "n. (pl.)",
+        "meaning": "工資",
+        "ipa_uk": "/ˈweɪ.dʒɪz/",
+        "ipa_us": "/ˈweɪ.dʒɪz/",
+        "syllables": "wa·ges",
+        "tip": "通常指按周/小时计算的工资，常用复数 wages；区别于月薪 salary。",
+        "example": "Hundreds of thousands of workers and students joined protests across France, demanding higher wages."
+      },
+      {
+        "num": 2,
+        "word": "rising cost of living",
+        "base": "rising cost of living",
+        "pos": "n. phr.",
+        "meaning": "不斷上升的生活成本",
+        "ipa_uk": "/ˌraɪ.zɪŋ ˌkɒst əv ˈlɪv.ɪŋ/",
+        "ipa_us": "/ˌraɪ.zɪŋ ˌkɑːst əv ˈlɪv.ɪŋ/",
+        "syllables": "ris·ing cost of liv·ing",
+        "tip": "固定新闻短语，注意是 cost（单数）+ of living（生活成本）。",
+        "example": "Protesters demanded government action to ease the rising cost of living."
+      },
+      {
+        "num": 3,
+        "word": "injuries",
+        "base": "injury",
+        "pos": "n. (pl.)",
+        "meaning": "受傷",
+        "ipa_uk": "/ˈɪn.dʒər.iz/",
+        "ipa_us": "/ˈɪn.dʒɚ.iz/",
+        "syllables": "in·ju·ries",
+        "tip": "injury 去 y 变 -ies；注意 dozens of 后接复数名词 injuries。",
+        "example": "Clashes with police in several cities led to hundreds of arrests and dozens of injuries."
+      },
+      {
+        "num": 4,
+        "word": "inequality",
+        "base": "inequality",
+        "pos": "n.",
+        "meaning": "不平等",
+        "ipa_uk": "/ˌɪn.ɪˈkwɒl.ə.ti/",
+        "ipa_us": "/ˌɪn.ɪˈkwɑː.lə.t̬i/",
+        "syllables": "in·e·qual·i·ty",
+        "tip": "in + equal + ity，重音在第三音节 -qual-。",
+        "example": "The protests highlighted growing concerns about inequality and economic hardship."
+      },
+      {
+        "num": 5,
+        "word": "economic hardship",
+        "base": "economic hardship",
+        "pos": "n. phr.",
+        "meaning": "經濟困境",
+        "ipa_uk": "/ˌiː.kəˈnɒm.ɪk ˈhɑːd.ʃɪp/",
+        "ipa_us": "/ˌek.əˈnɑː.mɪk ˈhɑːrd.ʃɪp/",
+        "syllables": "ec·o·nom·ic hard·ship",
+        "tip": "economic（经济的，不是 economical 省钱的）；hardship 合成词连写。",
+        "example": "The protests highlighted growing concerns about inequality and economic hardship."
+      },
+      {
+        "num": 6,
+        "word": "tourist attractions",
+        "base": "tourist attraction",
+        "pos": "n. phr. (pl.)",
+        "meaning": "旅遊景點",
+        "ipa_uk": "/ˈtʊə.rɪst əˈtræk.ʃənz/",
+        "ipa_us": "/ˈtʊr.ɪst əˈtræk.ʃənz/",
+        "syllables": "tour·ist at·trac·tions",
+        "tip": "⚠️ 是 tourist（旅客），不是 tourism（旅游业）！与前面 schools, transport services 并列用复数。",
+        "example": "The strikes disrupted schools, transport services, and tourist attractions."
+      },
+      {
+        "num": 7,
+        "word": "nationwide",
+        "base": "nationwide",
+        "pos": "adj. / adv.",
+        "meaning": "全國性的",
+        "ipa_uk": "/ˌneɪ.ʃənˈwaɪd/",
+        "ipa_us": "/ˌneɪ.ʃənˈwaɪd/",
+        "syllables": "na·tion·wide",
+        "tip": "⚠️ 词性必考！原笔记写 nationally（副词），但这里修饰名词 strikes 必须用 nationwide！",
+        "example": "The nationwide strikes also called for tax reforms and fairer opportunities."
+      },
+      {
+        "num": 8,
+        "word": "make ends meet",
+        "base": "make ends meet",
+        "pos": "idiom",
+        "meaning": "維持生計",
+        "ipa_uk": "/ˌmeɪk endz ˈmiːt/",
+        "ipa_us": "/ˌmeɪk endz ˈmiːt/",
+        "syllables": "make ends meet",
+        "tip": "⚠️ 固定习语，留意 ends 有 s，meet 是双写 e（见面/衔接）。",
+        "example": "The strikes demanded fairer opportunities for ordinary citizens struggling to make ends meet."
+      }
+    ]
+  }
+];
+
+const ALL_WORDS = [];
+ARTICLES.forEach(a => {
+  a.words.forEach(w => {
+    ALL_WORDS.push({
+      ...w,
+      id: `${a.id}-${w.num}`,
+      naId: a.id,
+      naOrder: a.order,
+      naType: a.type,
+      naShort: a.shortTitle
+    });
+  });
+});
+
+// State
+const STORE_KEY = "na5_na12_quiz_v1";
+const defaultState = {
+  mastered: {},
+  starred: {},
+  wrong: {},
+  accent: "en-GB",
+  rate: 1.0,
+  dark: false
+};
+let store = loadStore();
+
+let ui = {
+  filter: "ALL", // ALL | WEAK | NA1..NA12
+  tab: "vocab",
+  // Vocab controls
+  search: "",
+  hideZh: false,
+  hideEn: false,
+  onlyTrap: false,
+  peekIds: {},
+  // Flashcard controls
+  fcDir: "en2zh", // en2zh | zh2en | listen
+  fcIndex: 0,
+  fcFlipped: false,
+  fcOrder: [],
+  // Spelling state
+  spOrder: [],
+  spIdx: 0,
+  spHintLevel: 0,
+  spChecked: false,
+  spScore: 0,
+  spTotal: 0,
+  // Listening state
+  lsMode: "mcq", // mcq | dictation | sentence
+  lsOrder: [],
+  lsIdx: 0,
+  lsChecked: false,
+  lsOptions: [],
+  lsShowText: false,
+  lsAutoPlay: true,
+  lsScore: 0,
+  lsTotal: 0,
+  // Cloze state
+  clMode: "select", // select | type
+  clShowBank: true,
+  clShowZh: false,
+  clShowNotes: true,
+  clAnswers: {}, // {naId: {num: val}}
+  clChecked: {}, // {naId: bool}
+  clBanks: {},   // {naId: shuffled words}
+  // Quiz state
+  qzStarted: false,
+  qzFinished: false,
+  qzCount: 15,
+  qzTypes: { mcq: true, listenMcq: true, context: true, spell: true },
+  qzQuestions: [],
+  qzIdx: 0,
+  qzChecked: false,
+  qzUserAns: "",
+  qzResults: [],
+  // Global streak
+  streak: 0
+};
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return { ...defaultState, ...JSON.parse(raw) };
+  } catch (e) {}
+  return { ...defaultState };
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+// TTS Engine
+let cachedVoices = [];
+let readingStopFlag = false;
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  cachedVoices = window.speechSynthesis.getVoices() || [];
+  return cachedVoices;
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+} else {
+  document.getElementById("tts-banner").style.display = "block";
+}
+
+function pickVoice(accent) {
+  const voices = cachedVoices.length ? cachedVoices : loadVoices();
+  if (!voices.length) return null;
+  const preferred = accent === "en-GB"
+    ? ["Daniel", "Serena", "Martha", "Arthur", "Google UK English Female", "Google UK English Male", "Kate", "Oliver"]
+    : ["Samantha", "Aaron", "Alex", "Google US English", "Allison", "Ava", "Nicky"];
+  for (const name of preferred) {
+    const found = voices.find(v => v.name.includes(name) && v.lang.toLowerCase().startsWith(accent.toLowerCase().slice(0,2)));
+    if (found) return found;
+  }
+  const exact = voices.find(v => v.lang.toLowerCase() === accent.toLowerCase());
+  if (exact) return exact;
+  const prefix = voices.find(v => v.lang.toLowerCase().startsWith(accent.toLowerCase().slice(0, 2)));
+  if (prefix) return prefix;
+  return voices.find(v => v.lang.toLowerCase().startsWith("en")) || null;
+}
+
+function stopSpeech() {
+  readingStopFlag = true;
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function speak(text, customRate) {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("tts-banner").style.display = "block";
+    return;
+  }
+  readingStopFlag = false;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = store.accent;
+  u.rate = customRate || store.rate;
+  const v = pickVoice(store.accent);
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+function speakSequence(items) {
+  if (!("speechSynthesis" in window)) return;
+  stopSpeech();
+  readingStopFlag = false;
+  let i = 0;
+  function next() {
+    if (readingStopFlag || i >= items.length) return;
+    const u = new SpeechSynthesisUtterance(items[i]);
+    u.lang = store.accent;
+    u.rate = store.rate;
+    const v = pickVoice(store.accent);
+    if (v) u.voice = v;
+    u.onend = () => {
+      if (!readingStopFlag) { i++; setTimeout(next, 420); }
+    };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+
+// Helpers
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function normalize(s) {
+  return String(s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[’‘]/g, "'");
+}
+function isCorrectAnswer(userRaw, wObj) {
+  const u = normalize(userRaw);
+  const targets = [wObj.word, ...(wObj.alt || [])].map(normalize);
+  return targets.includes(u);
+}
+function isTrapWord(w) {
+  return w.tip && w.tip.includes("⚠️");
+}
+function getFilteredWords() {
+  if (ui.filter === "ALL") return ALL_WORDS.slice();
+  if (ui.filter === "WEAK") {
+    return ALL_WORDS.filter(w => store.starred[w.id] || store.wrong[w.id]);
+  }
+  return ALL_WORDS.filter(w => w.naId === ui.filter);
+}
+function getFilteredArticles() {
+  if (ui.filter === "ALL" || ui.filter === "WEAK") return ARTICLES;
+  return ARTICLES.filter(a => a.id === ui.filter);
+}
+function getIpa(w) {
+  return store.accent === "en-GB" ? w.ipa_uk : w.ipa_us;
+}
+function makeBlankExample(example, target) {
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`\\b${escaped}\\b`, "i");
+  if (re.test(example)) return example.replace(re, "______");
+  return example.replace(new RegExp(escaped, "i"), "______");
+}
+function highlightWordInSentence(example, target) {
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(${escaped})`, "i");
+  return esc(example).replace(new RegExp(`(${esc(target).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "i"), "<mark>$1</mark>");
+}
+function makePatternHint(word, revealFirst) {
+  return word.split(" ").map(chunk => {
+    return chunk.split("-").map(part => {
+      if (!part) return "";
+      if (revealFirst) return part[0] + " " + "_ ".repeat(Math.max(0, part.length - 1)).trim();
+      return "_ ".repeat(part.length).trim();
+    }).join(" - ");
+  }).join("   /   ");
+}
+function renderDiff(userRaw, target) {
+  const u = normalize(userRaw);
+  const t = normalize(target);
+  const m = u.length, n = t.length;
+  // LCS alignment for clean character diff
+  const dp = Array.from({length: m + 1}, () => Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      dp[i][j] = u[i] === t[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+    }
+  }
+  let i = 0, j = 0, out = "";
+  while (i < m || j < n) {
+    if (i < m && j < n && u[i] === t[j]) {
+      out += `<span class="diff-ok">${esc(target[j] === " " ? "·" : target[j])}</span>`;
+      i++; j++;
+    } else if (i < m && (j === n || dp[i+1][j] >= dp[i][j+1])) {
+      out += `<span class="diff-bad">${esc(u[i] === " " ? "␣" : u[i])}</span>`;
+      i++;
+    } else {
+      out += `<span class="diff-miss">${esc(target[j] === " " ? "␣" : target[j])}</span>`;
+      j++;
+    }
+  }
+  return out;
+}
+function fullArticleSpeechText(a) {
+  const fill = str => str.replace(/\{\{(\d+)\}\}/g, (_, n) => {
+    const w = a.words.find(x => x.num === Number(n));
+    return w ? w.word : "";
+  });
+  const title = fill(a.titleTemplate).replace(/\(=[^)]+\)/g, "");
+  const body = a.paragraphs.map(p => fill(p).replace(/\(=[^)]+\)/g, "")).join(" ");
+  return `${a.id}. ${title}. ${body}`;
+}
+
+// Progress & Global Controls
+function updateHeaderAndStats() {
+  document.body.classList.toggle("dark", !!store.dark);
+  document.getElementById("dark-btn").textContent = store.dark ? "☀️" : "🌙";
+  document.getElementById("acc-uk").classList.toggle("active", store.accent === "en-GB");
+  document.getElementById("acc-us").classList.toggle("active", store.accent === "en-US");
+  document.getElementById("spd-slow").classList.toggle("active", store.rate === 0.75);
+  document.getElementById("spd-norm").classList.toggle("active", store.rate === 1.0);
+  document.getElementById("spd-fast").classList.toggle("active", store.rate === 1.2);
+
+  const mCount = ALL_WORDS.filter(w => store.mastered[w.id]).length;
+  const pct = Math.round((mCount / ALL_WORDS.length) * 100);
+  document.getElementById("prog-text").textContent = `${mCount} / ${ALL_WORDS.length} (${pct}%)`;
+  document.getElementById("prog-fill").style.width = `${pct}%`;
+  document.getElementById("stat-star").textContent = ALL_WORDS.filter(w => store.starred[w.id]).length;
+  document.getElementById("stat-wrong").textContent = ALL_WORDS.filter(w => store.wrong[w.id]).length;
+  document.getElementById("stat-streak").textContent = ui.streak;
+
+  renderFilterBar();
+}
+
+function renderFilterBar() {
+  const bar = document.getElementById("filter-bar");
+  const weakCount = ALL_WORDS.filter(w => store.starred[w.id] || store.wrong[w.id]).length;
+  const allMastered = ALL_WORDS.filter(w => store.mastered[w.id]).length;
+  let html = `
+    <button class="na-pill ${ui.filter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">
+      <span class="na-top">全部 NA1–12</span>
+      <span class="na-sub">${allMastered}/${ALL_WORDS.length} 已掌握</span>
+    </button>
+    <button class="na-pill weak-pill ${ui.filter === 'WEAK' ? 'active' : ''}" onclick="setFilter('WEAK')">
+      <span class="na-top">⭐ 重点/错题</span>
+      <span class="na-sub">${weakCount} 词待强化</span>
+    </button>
+  `;
+  ARTICLES.forEach(a => {
+    const mc = a.words.filter(w => store.mastered[`${a.id}-${w.num}`]).length;
+    const dotCls = a.type === "Local news" ? "local" : "intl";
+    html += `
+      <button class="na-pill ${ui.filter === a.id ? 'active' : ''}" onclick="setFilter('${a.id}')">
+        <span class="na-top"><span class="dot ${dotCls}"></span>${a.id}</span>
+        <span class="na-sub">${esc(a.shortTitle)} · ${mc}/8</span>
+      </button>
+    `;
+  });
+  bar.innerHTML = html;
+}
+
+function setAccent(acc) {
+  store.accent = acc;
+  saveStore();
+  updateHeaderAndStats();
+  render();
+}
+function setRate(r) {
+  store.rate = r;
+  saveStore();
+  updateHeaderAndStats();
+}
+function toggleDark() {
+  store.dark = !store.dark;
+  saveStore();
+  updateHeaderAndStats();
+}
+function resetProgress() {
+  if (!confirm("确定清空所有已掌握、标星和错题记录吗？")) return;
+  store.mastered = {};
+  store.starred = {};
+  store.wrong = {};
+  ui.streak = 0;
+  saveStore();
+  updateHeaderAndStats();
+  render();
+}
+function toggleMastered(id) {
+  if (store.mastered[id]) delete store.mastered[id];
+  else { store.mastered[id] = true; delete store.wrong[id]; }
+  saveStore();
+  updateHeaderAndStats();
+  render();
+}
+function toggleStar(id) {
+  if (store.starred[id]) delete store.starred[id];
+  else store.starred[id] = true;
+  saveStore();
+  updateHeaderAndStats();
+  render();
+}
+function markCorrect(id) {
+  ui.streak++;
+  delete store.wrong[id];
+  saveStore();
+  updateHeaderAndStats();
+}
+function markWrong(id) {
+  ui.streak = 0;
+  store.wrong[id] = true;
+  saveStore();
+  updateHeaderAndStats();
+}
+
+function setFilter(f) {
+  stopSpeech();
+  ui.filter = f;
+  initModeQueues();
+  renderFilterBar();
+  render();
+}
+function setTab(t) {
+  stopSpeech();
+  ui.tab = t;
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === t);
+  });
+  if (t === "flash" && !ui.fcOrder.length) initFlashQueue(false);
+  if (t === "spell" && !ui.spOrder.length) initSpellQueue(false);
+  if (t === "listen" && !ui.lsOrder.length) initListenQueue(true);
+  render();
+}
+function initModeQueues() {
+  initFlashQueue(false);
+  initSpellQueue(false);
+  initListenQueue(false);
+  if (ui.tab === "quiz") {
+    ui.qzStarted = false; ui.qzFinished = false;
+  }
+}
+
+// ============================================================
+// TAB 1: VOCABULARY LIST
+// ============================================================
+function renderVocab() {
+  const q = normalize(ui.search);
+  const pool = getFilteredWords().filter(w => {
+    if (ui.onlyTrap && !isTrapWord(w)) return false;
+    if (!q) return true;
+    return normalize(w.word).includes(q) || normalize(w.meaning).includes(q) || normalize(w.tip).includes(q) || normalize(w.naId).includes(q);
+  });
+
+  let html = `
+    <div class="toolbar">
+      <input class="search-input" type="search" placeholder="搜索英文、中文意思、NA 编号或易错提示..." value="${esc(ui.search)}" oninput="ui.search=this.value; renderVocabBody()" />
+      <button class="toggle-chip ${ui.hideZh ? 'active' : ''}" onclick="ui.hideZh=!ui.hideZh; ui.peekIds={}; render()">🙈 隐藏中文</button>
+      <button class="toggle-chip ${ui.hideEn ? 'active' : ''}" onclick="ui.hideEn=!ui.hideEn; ui.peekIds={}; render()">🙈 隐藏英文</button>
+      <button class="toggle-chip ${ui.onlyTrap ? 'active' : ''}" onclick="ui.onlyTrap=!ui.onlyTrap; render()">⚠️ 只看易错词</button>
+      <button class="btn btn-sm" onclick="speakAllVisible()">🔊 连读本页单词</button>
+      <button class="btn btn-sm" onclick="stopSpeech()">⏹ 停止</button>
+    </div>
+    <div id="vocab-body"></div>
+  `;
+  document.getElementById("app-view").innerHTML = html;
+  renderVocabBody(pool);
+}
+
+function renderVocabBody(preFiltered) {
+  const q = normalize(ui.search);
+  const pool = preFiltered || getFilteredWords().filter(w => {
+    if (ui.onlyTrap && !isTrapWord(w)) return false;
+    if (!q) return true;
+    return normalize(w.word).includes(q) || normalize(w.meaning).includes(q) || normalize(w.tip).includes(q) || normalize(w.naId).includes(q);
+  });
+  const container = document.getElementById("vocab-body");
+  if (!pool.length) {
+    container.innerHTML = `<div class="empty-state"><h3>没有找到符合条件的单词</h3><p>试试切换上方 NA 筛选或清空搜索关键词。</p></div>`;
+    return;
+  }
+  const byNa = {};
+  pool.forEach(w => { (byNa[w.naId] = byNa[w.naId] || []).push(w); });
+
+  let html = "";
+  ARTICLES.forEach(a => {
+    const words = byNa[a.id];
+    if (!words) return;
+    const isLocal = a.type === "Local news";
+    const headline = a.titleTemplate.replace(/\{\{(\d+)\}\}/g, (_, n) => {
+      const ww = a.words.find(x => x.num === Number(n));
+      return ww ? `<span style="color:var(--primary);text-decoration:underline;text-underline-offset:3px;">${esc(ww.word)}</span>` : "";
+    });
+    html += `
+      <section class="na-section">
+        <div class="na-header ${isLocal ? 'local' : 'intl'}">
+          <div class="na-header-top">
+            <div class="na-badges">
+              <span class="badge badge-na">${a.id}</span>
+              <span class="badge ${isLocal ? 'badge-local' : 'badge-intl'}">${a.type}</span>
+              <strong>${esc(a.shortTitle)}</strong>
+              <span class="badge badge-pos">${esc(a.source)}</span>
+            </div>
+            <button class="btn btn-sm" onclick="speakNaWords('${a.id}')">🔊 连读 ${a.id} (8词)</button>
+          </div>
+          <div class="na-headline">${headline}</div>
+          <div class="na-notes">
+            ${a.notes.map(nt => `<div><strong>${esc(nt.label)}：</strong>${esc(nt.text)}</div>`).join("")}
+          </div>
+        </div>
+        <div class="vocab-grid">
+          ${words.map(w => renderWordCard(w)).join("")}
+        </div>
+      </section>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function renderWordCard(w) {
+  const isM = !!store.mastered[w.id];
+  const isS = !!store.starred[w.id];
+  const isW = !!store.wrong[w.id];
+  const isTrap = isTrapWord(w);
+  const hideEnNow = ui.hideEn && !ui.peekIds[w.id + "e"];
+  const hideZhNow = ui.hideZh && !ui.peekIds[w.id + "z"];
+  return `
+    <article class="word-card ${isM ? 'is-mastered' : ''}">
+      <div class="word-top">
+        <div class="word-title-wrap">
+          <div class="word-num">${w.num}</div>
+          <div>
+            <div class="word-en ${hideEnNow ? 'masked' : ''}" onclick="${hideEnNow ? `ui.peekIds['${w.id}e']=true;renderVocabBody()` : `speakWordById('${w.id}')`}" title="点击朗读">${esc(w.word)}</div>
+            <div class="word-meta" style="margin-top:4px;">
+              <span class="badge badge-pos">${esc(w.pos)}</span>
+              <span class="word-zh ${hideZhNow ? 'masked' : ''}" onclick="${hideZhNow ? `ui.peekIds['${w.id}z']=true;renderVocabBody()` : ''}">${esc(w.meaning)}</span>
+              ${isTrap ? `<span class="badge badge-trap">易错</span>` : ''}
+              ${isW ? `<span class="badge badge-trap" style="background:var(--bad-soft);color:var(--bad);">曾答错</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="word-actions-top">
+          <button class="mini-icon ${isS ? 'starred' : ''}" onclick="toggleStar('${w.id}')" title="标星重点">${isS ? '★' : '☆'}</button>
+          <button class="mini-icon ${isM ? 'mastered' : ''}" onclick="toggleMastered('${w.id}')" title="标记已掌握">✓</button>
+        </div>
+      </div>
+
+      <div class="phonetic-row">
+        <span class="ipa">${esc(getIpa(w))}</span>
+        <span class="syllables">· ${esc(w.syllables)}</span>
+      </div>
+
+      <div class="word-tip ${isTrap ? '' : 'normal'}">${esc(w.tip)}</div>
+
+      <div class="word-example">${highlightWordInSentence(w.example, w.word)}</div>
+
+      <div class="word-foot">
+        <button class="btn btn-sm" onclick="speakWordById('${w.id}')">🔊 读单词</button>
+        <button class="btn btn-sm" onclick="speakWordById('${w.id}', 0.65)">🐢 慢速</button>
+        <button class="btn btn-sm" onclick="speakExampleById('${w.id}')">📰 读例句</button>
+      </div>
+    </article>
+  `;
+}
+
+function speakWordById(id, rate) {
+  const w = ALL_WORDS.find(x => x.id === id);
+  if (w) speak(w.word, rate);
+}
+function speakExampleById(id) {
+  const w = ALL_WORDS.find(x => x.id === id);
+  if (w) speak(w.example);
+}
+function speakNaWords(naId) {
+  const a = ARTICLES.find(x => x.id === naId);
+  if (a) speakSequence(a.words.map(w => w.word));
+}
+function speakAllVisible() {
+  const pool = getFilteredWords();
+  speakSequence(pool.slice(0, ALL_WORDS.length).map(w => w.word));
+}
+
+// ============================================================
+// TAB 2: FLASHCARDS
+// ============================================================
+function initFlashQueue(doShuffle) {
+  const ids = getFilteredWords().map(w => w.id);
+  ui.fcOrder = doShuffle ? shuffle(ids) : ids;
+  ui.fcIndex = 0;
+  ui.fcFlipped = false;
+}
+function getCurrentFlashWord() {
+  if (!ui.fcOrder.length) initFlashQueue(false);
+  const id = ui.fcOrder[ui.fcIndex];
+  return ALL_WORDS.find(w => w.id === id);
+}
+function renderFlash() {
+  const view = document.getElementById("app-view");
+  const w = getCurrentFlashWord();
+  if (!w) {
+    view.innerHTML = `<div class="empty-state"><h3>当前筛选下没有单词卡片</h3><p>如果筛选了「重点/错题」，请先标星或做几题测验。</p></div>`;
+    return;
+  }
+  const isS = !!store.starred[w.id];
+  const isM = !!store.mastered[w.id];
+  let frontHtml = "";
+  if (ui.fcDir === "en2zh") {
+    frontHtml = `
+      <span class="badge badge-pos">${w.naId} · #${w.num} · ${esc(w.pos)}</span>
+      <div class="fc-word">${esc(w.word)}</div>
+      <div class="ipa" style="color:var(--muted)">${esc(getIpa(w))} · ${esc(w.syllables)}</div>
+      <button class="btn btn-sm" onclick="event.stopPropagation(); speakWordById('${w.id}')">🔊 听发音</button>
+      <div class="fc-hint">点击卡片查看中文意思与例句</div>
+    `;
+  } else if (ui.fcDir === "zh2en") {
+    frontHtml = `
+      <span class="badge badge-pos">${w.naId} · #${w.num} · ${esc(w.pos)}</span>
+      <div class="fc-meaning">${esc(w.meaning)}</div>
+      <div class="fc-hint">结构提示：${esc(makePatternHint(w.word, false))}</div>
+      <div class="fc-hint">先在心里拼写一遍，再点击翻牌核对</div>
+    `;
+  } else {
+    frontHtml = `
+      <span class="badge badge-pos">${w.naId} · 听音盲猜模式</span>
+      <div style="font-size:48px;">🎧</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="event.stopPropagation(); speakWordById('${w.id}')">🔊 播放单词</button>
+        <button class="btn" onclick="event.stopPropagation(); speakWordById('${w.id}', 0.65)">🐢 慢速</button>
+      </div>
+      <div class="fc-hint">只听发音，回忆英文拼写与中文意思，点击翻牌检查</div>
+    `;
+  }
+
+  view.innerHTML = `
+    <div class="practice-panel">
+      <div class="panel-head">
+        <h2>🃏 翻牌记忆 (${ui.fcIndex + 1} / ${ui.fcOrder.length})</h2>
+        <div class="seg">
+          <button class="${ui.fcDir==='en2zh'?'active':''}" onclick="ui.fcDir='en2zh';ui.fcFlipped=false;render()">英 → 中</button>
+          <button class="${ui.fcDir==='zh2en'?'active':''}" onclick="ui.fcDir='zh2en';ui.fcFlipped=false;render()">中 → 英</button>
+          <button class="${ui.fcDir==='listen'?'active':''}" onclick="ui.fcDir='listen';ui.fcFlipped=false;render();setTimeout(()=>speakWordById('${w.id}'),150)">🎧 听音</button>
+        </div>
+        <button class="btn btn-sm" onclick="initFlashQueue(true);render()">🔀 随机打乱</button>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-card ${ui.fcFlipped ? 'flipped' : ''}" onclick="ui.fcFlipped=!ui.fcFlipped;this.classList.toggle('flipped')">
+          <div class="fc-face">${frontHtml}</div>
+          <div class="fc-face fc-back">
+            <span class="badge badge-na">${w.naId} · #${w.num} · ${esc(w.pos)}</span>
+            <div class="fc-word">${esc(w.word)}</div>
+            <div class="fc-meaning">${esc(w.meaning)}</div>
+            <div class="ipa" style="color:var(--muted)">${esc(getIpa(w))} · ${esc(w.syllables)}</div>
+            <div style="font-size:13px;color:var(--muted);max-width:560px;">${highlightWordInSentence(w.example, w.word)}</div>
+            ${isTrapWord(w) ? `<div class="word-tip">${esc(w.tip)}</div>` : `<div style="font-size:12px;color:var(--muted)">${esc(w.tip)}</div>`}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn btn-sm" onclick="event.stopPropagation();speakWordById('${w.id}')">🔊 读单词</button>
+              <button class="btn btn-sm" onclick="event.stopPropagation();speakExampleById('${w.id}')">📰 读例句</button>
+              <button class="btn btn-sm" onclick="event.stopPropagation();toggleStar('${w.id}')">${isS?'★ 已标星':'☆ 标星'}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn" onclick="fcMove(-1)">← 上一张</button>
+        <button class="btn btn-bad" onclick="fcRate('hard')">✗ 不熟 (加入错题)</button>
+        <button class="btn btn-warn" onclick="fcRate('ok')">🤔 再记一次</button>
+        <button class="btn btn-ok" onclick="fcRate('good')">${isM ? '✓ 已掌握' : '✓ 记住了'}</button>
+        <button class="btn" onclick="fcMove(1)">下一张 →</button>
+      </div>
+      <div class="kbd-row">快捷键：<kbd>Space</kbd> 翻牌 · <kbd>A</kbd> 发音 · <kbd>←</kbd>/<kbd>→</kbd> 切换 · <kbd>S</kbd> 标星 · <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> 评分</div>
+    </div>
+  `;
+}
+
+function fcMove(delta) {
+  if (!ui.fcOrder.length) return;
+  ui.fcIndex = (ui.fcIndex + delta + ui.fcOrder.length) % ui.fcOrder.length;
+  ui.fcFlipped = false;
+  render();
+  if (ui.fcDir === "listen") {
+    const w = getCurrentFlashWord();
+    if (w) setTimeout(() => speakWordById(w.id), 180);
+  }
+}
+function fcRate(level) {
+  const w = getCurrentFlashWord();
+  if (!w) return;
+  if (level === "hard") {
+    store.wrong[w.id] = true;
+    delete store.mastered[w.id];
+    ui.streak = 0;
+  } else if (level === "ok") {
+    store.starred[w.id] = true;
+  } else {
+    store.mastered[w.id] = true;
+    delete store.wrong[w.id];
+    ui.streak++;
+  }
+  saveStore();
+  updateHeaderAndStats();
+  fcMove(1);
+}
+
+// ============================================================
+// TAB 3: SPELLING TRAINER
+// ============================================================
+function initSpellQueue(doShuffle) {
+  const ids = getFilteredWords().map(w => w.id);
+  ui.spOrder = doShuffle ? shuffle(ids) : ids;
+  ui.spIdx = 0;
+  ui.spHintLevel = 0;
+  ui.spChecked = false;
+}
+function renderSpell() {
+  const view = document.getElementById("app-view");
+  if (!ui.spOrder.length) initSpellQueue(false);
+  const w = ALL_WORDS.find(x => x.id === ui.spOrder[ui.spIdx]);
+  if (!w) {
+    view.innerHTML = `<div class="empty-state"><h3>当前筛选下没有单词</h3></div>`;
+    return;
+  }
+  const blankText = esc(makeBlankExample(w.example, w.word)).replace("______", `<span class="blank-inline">${ui.spHintLevel >= 1 ? esc(makePatternHint(w.word, ui.spHintLevel >= 2)) : "______"}</span>`);
+  const wordCount = w.word.trim().split(/\s+/).length;
+  const hasHyphen = w.word.includes("-");
+
+  view.innerHTML = `
+    <div class="practice-panel">
+      <div class="panel-head">
+        <h2>⌨️ 拼写特训 (${ui.spIdx + 1} / ${ui.spOrder.length})</h2>
+        <div class="score-pills">
+          <span class="stat-chip">正确率<strong>${ui.spTotal ? Math.round(ui.spScore/ui.spTotal*100) : 0}%</strong> (${ui.spScore}/${ui.spTotal})</span>
+          <button class="btn btn-sm" onclick="initSpellQueue(true);ui.spScore=0;ui.spTotal=0;render()">🔀 洗牌重练</button>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <span class="badge badge-na">${w.naId} · #${w.num}</span>
+        <span class="badge badge-pos">${esc(w.pos)}</span>
+        <span class="badge badge-pos">${wordCount > 1 ? wordCount + ' 个单词' : '单个词'}${hasHyphen ? ' · 含连字符' : ''}</span>
+        <div class="prompt-zh">${esc(w.meaning)}</div>
+        <div class="prompt-sentence">${blankText}</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+          <button class="btn btn-sm" onclick="speakWordById('${w.id}')">🔊 听发音</button>
+          <button class="btn btn-sm" onclick="speakWordById('${w.id}',0.65)">🐢 慢速</button>
+          <button class="btn btn-sm" onclick="ui.spHintLevel=Math.min(2,ui.spHintLevel+1);render()">💡 提示 (${ui.spHintLevel}/2)</button>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <input id="sp-input" class="answer-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="在此输入英文拼写，按 Enter 提交" onkeydown="if(event.key==='Enter') handleSpellEnter()" />
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="checkSpell()">核对拼写</button>
+          <button class="btn" onclick="revealSpell()">👁 显示答案</button>
+          <button class="btn" onclick="nextSpell()">跳过 / 下一题 →</button>
+        </div>
+      </div>
+
+      <div id="sp-feedback"></div>
+    </div>
+  `;
+  const inp = document.getElementById("sp-input");
+  if (inp) inp.focus();
+}
+function handleSpellEnter() {
+  if (ui.spChecked) nextSpell();
+  else checkSpell();
+}
+function checkSpell() {
+  if (ui.spChecked) return;
+  const w = ALL_WORDS.find(x => x.id === ui.spOrder[ui.spIdx]);
+  const inp = document.getElementById("sp-input");
+  const val = inp.value;
+  if (!val.trim()) return;
+  const ok = isCorrectAnswer(val, w);
+  ui.spChecked = true;
+  ui.spTotal++;
+  const fb = document.getElementById("sp-feedback");
+  if (ok) {
+    ui.spScore++;
+    inp.classList.add("ok");
+    markCorrect(w.id);
+    fb.innerHTML = `
+      <div class="feedback-box ok">
+        <strong>✅ 拼写完全正确！</strong> <span class="ipa">${esc(getIpa(w))}</span>
+        <div style="margin-top:6px;">${esc(w.tip)}</div>
+      </div>
+    `;
+  } else {
+    inp.classList.add("bad");
+    markWrong(w.id);
+    fb.innerHTML = `
+      <div class="feedback-box bad">
+        <strong>❌ 拼写有误，请对照逐字母差异：</strong>
+        <div class="diff-line">${renderDiff(val, w.word)}</div>
+        <div>正确答案：<strong style="font-size:17px;">${esc(w.word)}</strong> <span class="ipa">${esc(getIpa(w))}</span></div>
+        <div style="margin-top:6px;">${esc(w.tip)}</div>
+        <div style="margin-top:6px;font-size:12px;color:var(--muted);">已自动加入错题本 · 再按 Enter 进入下一题</div>
+      </div>
+    `;
+  }
+  speakWordById(w.id);
+}
+function revealSpell() {
+  const w = ALL_WORDS.find(x => x.id === ui.spOrder[ui.spIdx]);
+  const inp = document.getElementById("sp-input");
+  inp.value = w.word;
+  ui.spChecked = true;
+  document.getElementById("sp-feedback").innerHTML = `
+    <div class="feedback-box ok">
+      正确答案：<strong>${esc(w.word)}</strong> <span class="ipa">${esc(getIpa(w))}</span> · ${esc(w.syllables)}
+      <div style="margin-top:6px;">${esc(w.tip)}</div>
+    </div>
+  `;
+  speakWordById(w.id);
+}
+function nextSpell() {
+  ui.spIdx = (ui.spIdx + 1) % ui.spOrder.length;
+  ui.spHintLevel = 0;
+  ui.spChecked = false;
+  renderSpell();
+}
+
+// ============================================================
+// TAB 4: LISTENING TRAINER
+// ============================================================
+function initListenQueue(playNow) {
+  const ids = getFilteredWords().map(w => w.id);
+  ui.lsOrder = shuffle(ids);
+  ui.lsIdx = 0;
+  ui.lsChecked = false;
+  ui.lsShowText = false;
+  prepareListenOptions();
+  if (playNow && ui.lsOrder.length) {
+    setTimeout(() => playCurrentListen(), 200);
+  }
+}
+function prepareListenOptions() {
+  if (!ui.lsOrder.length) return;
+  const w = ALL_WORDS.find(x => x.id === ui.lsOrder[ui.lsIdx]);
+  if (!w) return;
+  const others = shuffle(ALL_WORDS.filter(x => x.id !== w.id)).slice(0, 3);
+  ui.lsOptions = shuffle([w, ...others]);
+}
+function playCurrentListen(slow) {
+  const w = ALL_WORDS.find(x => x.id === ui.lsOrder[ui.lsIdx]);
+  if (!w) return;
+  if (ui.lsMode === "sentence") speak(w.example, slow ? 0.7 : undefined);
+  else speak(w.word, slow ? 0.65 : undefined);
+}
+function renderListen() {
+  const view = document.getElementById("app-view");
+  if (!ui.lsOrder.length) initListenQueue(false);
+  const w = ALL_WORDS.find(x => x.id === ui.lsOrder[ui.lsIdx]);
+  if (!w) {
+    view.innerHTML = `<div class="empty-state"><h3>当前筛选下没有单词</h3></div>`;
+    return;
+  }
+  const blankText = esc(makeBlankExample(w.example, w.word)).replace("______", `<span class="blank-inline">${esc(makePatternHint(w.word, false))}</span>`);
+
+  let bodyHtml = "";
+  if (ui.lsMode === "mcq") {
+    bodyHtml = `
+      <div class="options-grid">
+        ${ui.lsOptions.map((opt, idx) => `
+          <button class="opt-btn" id="ls-opt-${idx}" onclick="checkListenMcq(${idx})">
+            <span class="opt-key">${idx + 1}</span>
+            <span>${esc(opt.meaning)} <span style="font-size:12px;color:var(--muted);">(${esc(opt.pos)})</span></span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  } else {
+    const extraPrompt = ui.lsMode === "sentence"
+      ? `<div class="prompt-sentence">${blankText}</div><div style="font-size:12px;color:var(--muted);margin-top:6px;">中文参考：${ui.lsShowText ? esc(w.meaning) : '（点击下方按钮查看提示）'}</div>`
+      : `<div style="font-size:13px;color:var(--muted);margin-top:8px;">提示：${esc(w.pos)} · ${w.word.trim().split(/\s+/).length} 个词${w.word.includes('-') ? '（含连字符）' : ''}</div>`;
+    bodyHtml = `
+      <div style="text-align:center;">
+        ${extraPrompt}
+        <div style="margin-top:14px;">
+          <input id="ls-input" class="answer-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="听音拼写刚才听到的单词/短语" onkeydown="if(event.key==='Enter') handleListenEnter()" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="checkListenType()">核对答案</button>
+          <button class="btn" onclick="ui.lsShowText=!ui.lsShowText;renderListen()">${ui.lsShowText ? '隐藏提示' : '👁 中文提示'}</button>
+          <button class="btn" onclick="nextListen()">下一题 →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  view.innerHTML = `
+    <div class="practice-panel">
+      <div class="panel-head">
+        <h2>🎧 听力特训 (${ui.lsIdx + 1} / ${ui.lsOrder.length})</h2>
+        <div class="seg">
+          <button class="${ui.lsMode==='mcq'?'active':''}" onclick="switchListenMode('mcq')">听音选义</button>
+          <button class="${ui.lsMode==='dictation'?'active':''}" onclick="switchListenMode('dictation')">听音拼写</button>
+          <button class="${ui.lsMode==='sentence'?'active':''}" onclick="switchListenMode('sentence')">听句填空</button>
+        </div>
+        <span class="stat-chip">正确率<strong>${ui.lsTotal ? Math.round(ui.lsScore/ui.lsTotal*100) : 0}%</strong></span>
+      </div>
+
+      <div class="prompt-box">
+        <span class="badge badge-na">${w.naId} · ${esc(w.naShort)}</span>
+        <div style="margin:14px 0 8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="playCurrentListen(false)">▶ 播放${ui.lsMode==='sentence'?'新闻原句':'单词发音'}</button>
+          <button class="btn" onclick="playCurrentListen(true)">🐢 慢速重听</button>
+          <button class="btn btn-sm" onclick="ui.lsAutoPlay=!ui.lsAutoPlay;renderListen()">${ui.lsAutoPlay?'🔔 自动播放: 开':'🔕 自动播放: 关'}</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">当前口音：${store.accent === 'en-GB' ? '🇬🇧 英式 UK' : '🇺🇸 美式 US'}（可在页面顶部切换）</div>
+      </div>
+
+      ${bodyHtml}
+      <div id="ls-feedback"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+        ${ui.lsMode==='mcq' ? `<button class="btn" onclick="nextListen()">下一题 →</button>` : ''}
+      </div>
+    </div>
+  `;
+  const inp = document.getElementById("ls-input");
+  if (inp) inp.focus();
+}
+function switchListenMode(m) {
+  ui.lsMode = m;
+  ui.lsChecked = false;
+  ui.lsShowText = false;
+  prepareListenOptions();
+  renderListen();
+  if (ui.lsAutoPlay) setTimeout(() => playCurrentListen(false), 180);
+}
+function checkListenMcq(idx) {
+  if (ui.lsChecked) return;
+  ui.lsChecked = true;
+  ui.lsTotal++;
+  const w = ALL_WORDS.find(x => x.id === ui.lsOrder[ui.lsIdx]);
+  const chosen = ui.lsOptions[idx];
+  const ok = chosen.id === w.id;
+  ui.lsOptions.forEach((opt, i) => {
+    const btn = document.getElementById(`ls-opt-${i}`);
+    btn.disabled = true;
+    if (opt.id === w.id) btn.classList.add("correct");
+    else if (i === idx) btn.classList.add("wrong");
+  });
+  const fb = document.getElementById("ls-feedback");
+  if (ok) {
+    ui.lsScore++;
+    markCorrect(w.id);
+    fb.innerHTML = `<div class="feedback-box ok"><strong>✅ 听对了！</strong> ${esc(w.word)} <span class="ipa">${esc(getIpa(w))}</span> — ${esc(w.meaning)}<div style="margin-top:6px;">${esc(w.tip)}</div></div>`;
+  } else {
+    markWrong(w.id);
+    fb.innerHTML = `<div class="feedback-box bad"><strong>❌ 答错了！</strong> 刚才读的是：<strong>${esc(w.word)}</strong> <span class="ipa">${esc(getIpa(w))}</span> — ${esc(w.meaning)}<div style="margin-top:6px;">${esc(w.tip)}</div></div>`;
+  }
+}
+function handleListenEnter() {
+  if (ui.lsChecked) nextListen();
+  else checkListenType();
+}
+function checkListenType() {
+  if (ui.lsChecked) return;
+  const w = ALL_WORDS.find(x => x.id === ui.lsOrder[ui.lsIdx]);
+  const inp = document.getElementById("ls-input");
+  if (!inp || !inp.value.trim()) return;
+  ui.lsChecked = true;
+  ui.lsTotal++;
+  const ok = isCorrectAnswer(inp.value, w);
+  const fb = document.getElementById("ls-feedback");
+  if (ok) {
+    ui.lsScore++;
+    inp.classList.add("ok");
+    markCorrect(w.id);
+    fb.innerHTML = `<div class="feedback-box ok"><strong>✅ 听写完全正确！</strong> <strong>${esc(w.word)}</strong> — ${esc(w.meaning)} <span class="ipa">${esc(getIpa(w))}</span><div style="margin-top:6px;">${esc(w.tip)}</div></div>`;
+  } else {
+    inp.classList.add("bad");
+    markWrong(w.id);
+    fb.innerHTML = `
+      <div class="feedback-box bad">
+        <strong>❌ 拼写有误！</strong>
+        <div class="diff-line">${renderDiff(inp.value, w.word)}</div>
+        <div>正确答案：<strong>${esc(w.word)}</strong> — ${esc(w.meaning)} <span class="ipa">${esc(getIpa(w))}</span></div>
+        <div style="margin-top:6px;">${esc(w.tip)}</div>
+      </div>
+    `;
+  }
+}
+function nextListen() {
+  ui.lsIdx = (ui.lsIdx + 1) % ui.lsOrder.length;
+  ui.lsChecked = false;
+  ui.lsShowText = false;
+  prepareListenOptions();
+  renderListen();
+  if (ui.lsAutoPlay) setTimeout(() => playCurrentListen(false), 180);
+}
+
+// ============================================================
+// TAB 5: READING CLOZE (Full Original News Articles NA1-NA12)
+// ============================================================
+function ensureBank(a) {
+  if (!ui.clBanks[a.id]) {
+    ui.clBanks[a.id] = shuffle(a.words.map(w => w.word));
+  }
+  return ui.clBanks[a.id];
+}
+function renderCloze() {
+  const list = getFilteredArticles();
+  const toolbar = `
+    <div class="toolbar">
+      <div class="seg">
+        <button class="${ui.clMode==='select'?'active':''}" onclick="ui.clMode='select';renderCloze()">下拉词库 (暖身)</button>
+        <button class="${ui.clMode==='type'?'active':''}" onclick="ui.clMode='type';renderCloze()">直接拼写 (模拟考)</button>
+      </div>
+      <button class="toggle-chip ${ui.clShowBank?'active':''}" onclick="ui.clShowBank=!ui.clShowBank;renderCloze()">🗂 显示词库</button>
+      <button class="toggle-chip ${ui.clShowZh?'active':''}" onclick="ui.clShowZh=!ui.clShowZh;renderCloze()">🇨🇳 中文提示</button>
+      <button class="toggle-chip ${ui.clShowNotes?'active':''}" onclick="ui.clShowNotes=!ui.clShowNotes;renderCloze()">📝 同义词/语法笔记</button>
+      <button class="btn btn-sm" onclick="stopSpeech()">⏹ 停止朗读</button>
+    </div>
+  `;
+
+  const cards = list.map(a => {
+    const bank = ensureBank(a);
+    const ansMap = ui.clAnswers[a.id] || {};
+    const checked = !!ui.clChecked[a.id];
+    const usedVals = new Set(Object.values(ansMap).map(normalize).filter(Boolean));
+    let score = 0;
+    if (checked) {
+      a.words.forEach(w => { if (isCorrectAnswer(ansMap[w.num] || "", w)) score++; });
+    }
+
+    const renderSlots = (tpl) => {
+      return esc(tpl).replace(/\{\{(\d+)\}\}/g, (_, numStr) => {
+        const num = Number(numStr);
+        const w = a.words.find(x => x.num === num);
+        const val = ansMap[num] || "";
+        const ok = checked && isCorrectAnswer(val, w);
+        const bad = checked && !ok;
+        const cls = ok ? "ok" : (bad ? "bad" : "");
+        const hintHtml = ui.clShowZh ? `<span class="cloze-hint">[${esc(w.meaning)}]</span>` : "";
+        const ansHtml = bad ? `<span class="cloze-ans">✓ ${esc(w.word)}</span>` : "";
+        if (ui.clMode === "select") {
+          const opts = `<option value="">选择...</option>` + bank.map(item => `<option value="${esc(item)}" ${val === item ? 'selected' : ''}>${esc(item)}</option>`).join("");
+          return `<span class="cloze-slot"><span class="cloze-num">${num}</span><select class="cloze-select ${cls}" onchange="setClozeAns('${a.id}',${num},this.value)">${opts}</select>${hintHtml}${ansHtml}</span>`;
+        } else {
+          return `<span class="cloze-slot"><span class="cloze-num">${num}</span><input type="text" class="cloze-input ${cls}" value="${esc(val)}" placeholder="..." autocomplete="off" spellcheck="false" oninput="setClozeAns('${a.id}',${num},this.value)" />${hintHtml}${ansHtml}</span>`;
+        }
+      });
+    };
+
+    return `
+      <article class="cloze-card">
+        <div class="na-header-top">
+          <div class="na-badges">
+            <span class="badge badge-na">${a.id}</span>
+            <span class="badge ${a.type==='Local news'?'badge-local':'badge-intl'}">${a.type}</span>
+            <strong>${esc(a.shortTitle)}</strong>
+            ${checked ? `<span class="badge ${score===8?'badge-local':'badge-trap'}">得分：${score} / 8</span>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="speakCloze('${a.id}')">🔊 朗读全文</button>
+            <button class="btn btn-sm btn-primary" onclick="checkCloze('${a.id}')">核对答案</button>
+            <button class="btn btn-sm" onclick="revealCloze('${a.id}')">显示答案</button>
+            <button class="btn btn-sm" onclick="resetCloze('${a.id}')">重置</button>
+          </div>
+        </div>
+
+        ${ui.clShowBank ? `
+          <div class="wordbank" style="margin-top:12px;">
+            ${bank.map(item => `<span class="wb-chip ${usedVals.has(normalize(item)) ? 'used' : ''}">${esc(item)}</span>`).join("")}
+          </div>
+        ` : ''}
+
+        <div class="cloze-title">${renderSlots(a.titleTemplate)}</div>
+        ${a.paragraphs.map(p => `<p class="cloze-p">${renderSlots(p)}</p>`).join("")}
+
+        ${ui.clShowNotes ? `
+          <div class="na-notes">
+            ${a.notes.map(nt => `<div><strong>${esc(nt.label)}：</strong>${esc(nt.text)}</div>`).join("")}
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }).join("");
+
+  document.getElementById("app-view").innerHTML = toolbar + cards;
+}
+function setClozeAns(naId, num, val) {
+  ui.clAnswers[naId] = ui.clAnswers[naId] || {};
+  ui.clAnswers[naId][num] = val;
+}
+function checkCloze(naId) {
+  const a = ARTICLES.find(x => x.id === naId);
+  ui.clChecked[naId] = true;
+  const ansMap = ui.clAnswers[naId] || {};
+  a.words.forEach(w => {
+    const id = `${naId}-${w.num}`;
+    if (isCorrectAnswer(ansMap[w.num] || "", w)) markCorrect(id);
+    else markWrong(id);
+  });
+  renderCloze();
+}
+function revealCloze(naId) {
+  const a = ARTICLES.find(x => x.id === naId);
+  ui.clAnswers[naId] = {};
+  a.words.forEach(w => { ui.clAnswers[naId][w.num] = w.word; });
+  ui.clChecked[naId] = true;
+  renderCloze();
+}
+function resetCloze(naId) {
+  delete ui.clAnswers[naId];
+  delete ui.clChecked[naId];
+  delete ui.clBanks[naId];
+  renderCloze();
+}
+function speakCloze(naId) {
+  const a = ARTICLES.find(x => x.id === naId);
+  if (a) speak(fullArticleSpeechText(a));
+}
+
+// ============================================================
+// TAB 6: MIXED QUIZ
+// ============================================================
+function startQuiz(customPool) {
+  const pool = customPool || getFilteredWords();
+  if (!pool.length) {
+    alert("当前筛选下没有单词可供测验！");
+    return;
+  }
+  const activeTypes = Object.entries(ui.qzTypes).filter(([,v]) => v).map(([k]) => k);
+  if (!activeTypes.length) {
+    alert("请至少勾选一种题型！");
+    return;
+  }
+  const maxN = ui.qzCount === "ALL" ? pool.length : Math.min(Number(ui.qzCount), pool.length);
+  const picked = shuffle(pool).slice(0, maxN);
+  ui.qzQuestions = picked.map((w, idx) => {
+    const qType = activeTypes[idx % activeTypes.length];
+    let opts = [];
+    if (qType === "mcq" || qType === "listenMcq") {
+      const dist = shuffle(ALL_WORDS.filter(x => x.id !== w.id)).slice(0, 3);
+      opts = shuffle([w, ...dist]);
+    }
+    return { word: w, type: qType, options: opts };
+  });
+  ui.qzIdx = 0;
+  ui.qzChecked = false;
+  ui.qzUserAns = "";
+  ui.qzResults = [];
+  ui.qzStarted = true;
+  ui.qzFinished = false;
+  renderQuiz();
+  autoPlayQuizAudio();
+}
+function autoPlayQuizAudio() {
+  const q = ui.qzQuestions[ui.qzIdx];
+  if (q && (q.type === "listenMcq" || q.type === "spell")) {
+    setTimeout(() => speakWordById(q.word.id), 220);
+  }
+}
+function renderQuiz() {
+  const view = document.getElementById("app-view");
+  if (!ui.qzStarted) {
+    const pool = getFilteredWords();
+    const labelMap = { mcq: "字义选择 (英→中)", listenMcq: "听音辨义 (Listening)", context: "新闻语境填空 (Reading)", spell: "听音拼写 (Dictation)" };
+    view.innerHTML = `
+      <div class="practice-panel">
+        <div class="panel-head"><h2>⚡ 综合模拟测验</h2></div>
+        <p style="color:var(--muted);font-size:14px;margin-top:0;">当前范围：<strong>${ui.filter === 'ALL' ? '全部 NA1–NA12' : ui.filter === 'WEAK' ? '重点/错题本' : ui.filter}</strong>（共 ${pool.length} 词）</p>
+        <div style="margin:16px 0;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">题目数量：</div>
+          <div class="seg">
+            <button class="${ui.qzCount===10?'active':''}" onclick="ui.qzCount=10;renderQuiz()">10 题</button>
+            <button class="${ui.qzCount===15?'active':''}" onclick="ui.qzCount=15;renderQuiz()">15 题</button>
+            <button class="${ui.qzCount===25?'active':''}" onclick="ui.qzCount=25;renderQuiz()">25 题</button>
+            <button class="${ui.qzCount==='ALL'?'active':''}" onclick="ui.qzCount='ALL';renderQuiz()">全部 (${pool.length})</button>
+          </div>
+        </div>
+        <div style="margin:16px 0;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">包含题型：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${Object.entries(labelMap).map(([k, lbl]) => `
+              <button class="toggle-chip ${ui.qzTypes[k]?'active':''}" onclick="ui.qzTypes['${k}']=!ui.qzTypes['${k}'];renderQuiz()">${ui.qzTypes[k]?'✓ ':''}${lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;margin-top:8px;" onclick="startQuiz()">开始测验 →</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (ui.qzFinished) {
+    const total = ui.qzResults.length;
+    const correct = ui.qzResults.filter(r => r.ok).length;
+    const pct = total ? Math.round(correct / total * 100) : 0;
+    const byNa = {};
+    ui.qzResults.forEach(r => {
+      const na = r.word.naId;
+      byNa[na] = byNa[na] || { ok: 0, total: 0 };
+      byNa[na].total++;
+      if (r.ok) byNa[na].ok++;
+    });
+    const missed = ui.qzResults.filter(r => !r.ok).map(r => r.word);
+    view.innerHTML = `
+      <div class="practice-panel">
+        <div class="panel-head"><h2>📊 测验结果报告</h2><button class="btn btn-sm" onclick="ui.qzStarted=false;renderQuiz()">重新设置</button></div>
+        <div style="text-align:center;padding:12px 0;">
+          <div style="font-size:48px;font-weight:900;color:${pct>=80?'var(--ok)':pct>=60?'var(--warn)':'var(--bad)'};">${pct}%</div>
+          <div style="font-size:15px;color:var(--muted);">答对 <strong>${correct}</strong> / ${total} 题 · ${pct>=90?'稳稳拿高分！':pct>=75?'状态很好，重点补漏错题！':'建议再过一遍错题本和阅读填空。'}</div>
+        </div>
+        <div class="breakdown-grid">
+          ${ARTICLES.filter(a => byNa[a.id]).map(a => {
+            const b = byNa[a.id];
+            const p = Math.round(b.ok / b.total * 100);
+            return `
+              <div class="bd-item">
+                <div class="bd-row"><span>${a.id} · ${esc(a.shortTitle)}</span><span>${b.ok}/${b.total} (${p}%)</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${p}%;background:${p>=80?'var(--ok)':p>=50?'var(--warn)':'var(--bad)'}"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        ${missed.length ? `
+          <div style="margin-top:16px;">
+            <strong style="font-size:14px;">需要重点复习的错题（${missed.length}）：</strong>
+            <div style="display:grid;gap:8px;margin-top:10px;">
+              ${missed.map(w => `
+                <div style="background:var(--bad-soft);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <div><strong>${esc(w.word)}</strong> <span class="badge badge-pos">${w.naId}</span> — ${esc(w.meaning)} <span class="ipa" style="font-size:12px;">${esc(getIpa(w))}</span></div>
+                  <button class="btn btn-sm" onclick="speakWordById('${w.id}')">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="retryMissed()">🔁 只重练这 ${missed.length} 个错题</button>
+            <button class="btn" onclick="startQuiz()">再测一轮</button>
+          </div>
+        ` : `<div style="text-align:center;margin-top:14px;"><button class="btn btn-primary" onclick="startQuiz()">全部答对！再来一轮</button></div>`}
+      </div>
+    `;
+    return;
+  }
+
+  const q = ui.qzQuestions[ui.qzIdx];
+  const w = q.word;
+  const pct = Math.round(((ui.qzIdx) / ui.qzQuestions.length) * 100);
+  const typeTag = { mcq: "字义选择", listenMcq: "🎧 听音辨义", context: "📖 语境填空", spell: "⌨️ 听音拼写" }[q.type];
+  let body = "";
+  if (q.type === "mcq" || q.type === "listenMcq") {
+    const prompt = q.type === "mcq"
+      ? `<div class="fc-word" style="margin:10px 0;">${esc(w.word)}</div><div class="ipa" style="color:var(--muted)">${esc(getIpa(w))}</div><button class="btn btn-sm" style="margin-top:8px;" onclick="speakWordById('${w.id}')">🔊 读音</button>`
+      : `<div style="margin:10px 0;display:flex;gap:10px;justify-content:center;"><button class="btn btn-primary" onclick="speakWordById('${w.id}')">▶ 播放单词</button><button class="btn" onclick="speakWordById('${w.id}',0.65)">🐢 慢速</button></div><div style="font-size:12px;color:var(--muted);">根据读音选择正确中文含义</div>`;
+    body = `
+      <div class="prompt-box"><span class="badge badge-na">${w.naId}</span> <span class="badge badge-pos">${typeTag}</span>${prompt}</div>
+      <div class="options-grid">
+        ${q.options.map((opt, idx) => `<button class="opt-btn" id="qz-opt-${idx}" onclick="answerQuizMcq(${idx})"><span class="opt-key">${idx+1}</span><span>${esc(opt.meaning)} <span style="font-size:12px;color:var(--muted);">(${esc(opt.pos)})</span></span></button>`).join("")}
+      </div>
+    `;
+  } else {
+    const isCtx = q.type === "context";
+    const prompt = isCtx
+      ? `<div class="prompt-zh">${esc(w.meaning)}</div><div class="prompt-sentence">${esc(makeBlankExample(w.example, w.word)).replace("______", `<span class="blank-inline">${esc(makePatternHint(w.word, false))}</span>`)}</div><div style="margin-top:10px;"><button class="btn btn-sm" onclick="speakWordById('${w.id}')">🔊 听读音提示</button></div>`
+      : `<div style="margin:10px 0;display:flex;gap:10px;justify-content:center;"><button class="btn btn-primary" onclick="speakWordById('${w.id}')">▶ 播放单词</button><button class="btn" onclick="speakWordById('${w.id}',0.65)">🐢 慢速</button></div><div style="font-size:13px;color:var(--muted);">${esc(w.pos)} · ${esc(makePatternHint(w.word, false))}</div>`;
+    body = `
+      <div class="prompt-box"><span class="badge badge-na">${w.naId}</span> <span class="badge badge-pos">${typeTag}</span>${prompt}</div>
+      <div style="text-align:center;">
+        <input id="qz-input" class="answer-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="输入英文答案，按 Enter 提交" onkeydown="if(event.key==='Enter') handleQuizEnter()" />
+        <div style="margin-top:12px;"><button class="btn btn-primary" id="qz-submit-btn" onclick="answerQuizType()">提交答案</button></div>
+      </div>
+    `;
+  }
+
+  view.innerHTML = `
+    <div class="practice-panel">
+      <div class="panel-head">
+        <h2>⚡ 第 ${ui.qzIdx + 1} / ${ui.qzQuestions.length} 题</h2>
+        <button class="btn btn-sm" onclick="ui.qzStarted=false;renderQuiz()">退出测验</button>
+      </div>
+      <div class="bar-bg" style="margin-bottom:16px;"><div class="bar-fill" style="width:${pct}%"></div></div>
+      ${body}
+      <div id="qz-feedback"></div>
+      <div id="qz-next-wrap" style="text-align:right;margin-top:14px;display:none;">
+        <button class="btn btn-primary" onclick="nextQuizQuestion()">${ui.qzIdx + 1 === ui.qzQuestions.length ? '查看成绩报告 →' : '下一题 →'}</button>
+      </div>
+    </div>
+  `;
+  const inp = document.getElementById("qz-input");
+  if (inp) inp.focus();
+}
+function retryMissed() {
+  const missed = ui.qzResults.filter(r => !r.ok).map(r => r.word);
+  startQuiz(missed);
+}
+function answerQuizMcq(idx) {
+  if (ui.qzChecked) return;
+  ui.qzChecked = true;
+  const q = ui.qzQuestions[ui.qzIdx];
+  const w = q.word;
+  const ok = q.options[idx].id === w.id;
+  q.options.forEach((opt, i) => {
+    const b = document.getElementById(`qz-opt-${i}`);
+    b.disabled = true;
+    if (opt.id === w.id) b.classList.add("correct");
+    else if (i === idx) b.classList.add("wrong");
+  });
+  recordQuizOutcome(w, ok, q.options[idx].meaning);
+}
+function handleQuizEnter() {
+  if (ui.qzChecked) nextQuizQuestion();
+  else answerQuizType();
+}
+function answerQuizType() {
+  if (ui.qzChecked) return;
+  const inp = document.getElementById("qz-input");
+  if (!inp || !inp.value.trim()) return;
+  ui.qzChecked = true;
+  const q = ui.qzQuestions[ui.qzIdx];
+  const w = q.word;
+  const ok = isCorrectAnswer(inp.value, w);
+  inp.classList.add(ok ? "ok" : "bad");
+  const sb = document.getElementById("qz-submit-btn");
+  if (sb) sb.disabled = true;
+  recordQuizOutcome(w, ok, inp.value);
+}
+function recordQuizOutcome(w, ok, rawVal) {
+  ui.qzResults.push({ word: w, ok });
+  if (ok) markCorrect(w.id);
+  else markWrong(w.id);
+  const fb = document.getElementById("qz-feedback");
+  const q = ui.qzQuestions[ui.qzIdx];
+  const diffHtml = (!ok && (q.type === "context" || q.type === "spell")) ? `<div class="diff-line">${renderDiff(rawVal, w.word)}</div>` : "";
+  fb.innerHTML = `
+    <div class="feedback-box ${ok ? 'ok' : 'bad'}">
+      <strong>${ok ? '✅ 回答正确！' : '❌ 回答有误！'}</strong>
+      ${diffHtml}
+      <div><strong>${esc(w.word)}</strong> <span class="ipa">${esc(getIpa(w))}</span> — ${esc(w.meaning)}</div>
+      <div style="margin-top:5px;">${esc(w.tip)}</div>
+    </div>
+  `;
+  document.getElementById("qz-next-wrap").style.display = "block";
+}
+function nextQuizQuestion() {
+  if (ui.qzIdx + 1 >= ui.qzQuestions.length) {
+    ui.qzFinished = true;
+    renderQuiz();
+  } else {
+    ui.qzIdx++;
+    ui.qzChecked = false;
+    renderQuiz();
+    autoPlayQuizAudio();
+  }
+}
+
+// Keyboard shortcuts for Flashcards
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (ui.tab !== "flash") return;
+  const w = getCurrentFlashWord();
+  if (!w) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    ui.fcFlipped = !ui.fcFlipped;
+    const el = document.querySelector(".fc-card");
+    if (el) el.classList.toggle("flipped", ui.fcFlipped);
+  } else if (e.key === "ArrowRight") fcMove(1);
+  else if (e.key === "ArrowLeft") fcMove(-1);
+  else if (e.key.toLowerCase() === "a") speakWordById(w.id);
+  else if (e.key.toLowerCase() === "s") toggleStar(w.id);
+  else if (e.key === "1") fcRate("hard");
+  else if (e.key === "2") fcRate("ok");
+  else if (e.key === "3") fcRate("good");
+});
+
+// Router
+function render() {
+  if (ui.tab === "vocab") renderVocab();
+  else if (ui.tab === "flash") renderFlash();
+  else if (ui.tab === "spell") renderSpell();
+  else if (ui.tab === "listen") renderListen();
+  else if (ui.tab === "cloze") renderCloze();
+  else if (ui.tab === "quiz") renderQuiz();
+}
+
+updateHeaderAndStats();
+render();
+</script>
+</body>
+</html>
